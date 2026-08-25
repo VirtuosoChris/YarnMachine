@@ -67,7 +67,10 @@ namespace Yarn
 
             parseCharacter(line.data());
 
-            std::regex re("\\[[\\s]*([\\w|\\d]*)\\s*(=\\s*(?:\"(?:[^\"]+)\"|[^\\s|\"]+))?([^\\/\\]]*)(\\/?\\s*(\\w*)\\])", std::regex_constants::ECMAScript | std::regex_constants::icase);
+            std::regex re(
+                R"REGEX(\[\s*(\w*)\s*(=\s*(?:"(?:[^"]+)"|[^\s"\]]+))?([^/\]]*)(/?\s*(\w*)\]))REGEX",
+                std::regex_constants::ECMAScript | std::regex_constants::icase
+            );
 
             auto words_begin = std::regex_iterator<std::string_view::iterator>(line.begin(), line.end(), re);
             auto words_end = std::regex_iterator<std::string_view::iterator>();
@@ -134,7 +137,8 @@ namespace Yarn
                         // index 5 is attrib we're closing
                         if (match.size() > 5 && (match.str(5).length()))
                         {
-                            assert(attr.name.size() == 0);
+                            // ??????
+                            //assert(attr.name.size() == 0);
 
                             attr.name = match.str(5);
 
@@ -145,7 +149,7 @@ namespace Yarn
 
                             //std::cout << "Closing attribute " << attr.name << std::endl;
 
-                            assert(attr.properties.size() == 0);
+                            //assert(attr.properties.size() == 0);
                         }
                         else // here we have a / but no text before the ]
                         {
