@@ -1,3 +1,3 @@
-[submodule "depends/protobuf"]
-	path = depends/protobuf
-	url = https://github.com/protocolbuffers/protobuf
+[submodule "depends/simple-protobuf"]
+	path = depends/simple-protobuf
+	url = https://github.com/tonda-kriz/simple-protobuf

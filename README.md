@@ -6,12 +6,6 @@ Notes:
 
 There may be commands, markup, etc. built into the "real" Yarn interpreter for Unity or other platforms that are not supported / have to be added yourself.  This is a generic runtime so any commands that affect UI / audio / visuals are meant to be bring-your-own as custom commands.
 
-The accompanying terminal sample shows basic usage of the API.
-
-Some prototype code showing how you might make a more advanced dialogue runner with an IMGUI widget for a real time graphical application can be found at my gist here:
-https://gist.github.com/VirtuosoChris/dad8a3e006e6e325964e55507323e41f
-It's 1) prototype code, so not guaranteed to be optimal in any way 2) lifted right out of my game so you won't be able to just build and run this
-but it's provided as an example / proof of concept for how you might do this.
 ****
 
 Build Instructions :
@@ -25,7 +19,8 @@ git submodule update --init --recursive
 
 When you first build, the protobuf lib takes a bit to build the first time so be patient.
 
-The cmake should also automatically run protoc on the yarn.proto file to regenerate up to date headers
+The cmake should also automatically run protoc on the yarn.proto file to regenerate up to date headers.
+If you need to update the YarnSpinner language definition at any point in the future, you should just be able to replace yarn_spinner.proto with the latest official one and this should just work.
 ****
 About:
 
@@ -40,6 +35,9 @@ https://github.com/YarnSpinnerTool/YarnSpinner
 
 and an online sandbox to try the language can be found at:
 https://try.yarnspinner.dev/
+
+the actual ysc.exe compiler binaries can be found at:
+https://github.com/YarnSpinnerTool/YarnSpinner-Console
 
 and the Visual Studio Code plugin (which is my preferred means of authoring scripts) can be found at :
 https://marketplace.visualstudio.com/items?itemName=SecretLab.yarn-spinner
@@ -73,8 +71,3 @@ see instructions or demo.cpp.  This also uses std::function in the implementatio
 https://github.com/nlohmann/json
 - the std::regex markup parsing should probably be replaced since std::regex is apparently not maintained and horribly slow.
 It's absolutely fine for now though.
-
-
-
-
-

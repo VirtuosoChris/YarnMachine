@@ -84,13 +84,6 @@ namespace Yarn
 
                 auto match = *i;
 
-#if 0
-                for (int i = 0; i < match.size(); i++)
-                {
-                    std::cout << '\t' << match.str(i) << " which is captured at index " << match.position(i) << " and length " << match.str(i).length() << std::endl;
-                }
-#endif
-
                 attr.position = match.position(0);
                 attr.length = match.str(0).length();
 

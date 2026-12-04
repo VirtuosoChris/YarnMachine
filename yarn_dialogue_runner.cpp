@@ -251,17 +251,17 @@ std::string make_substitutions(const std::string_view& sv, const std::vector<Yar
 
             const auto& sub = substitutions[subsRemaining - arg - 1];
 
-            if (sub.has_bool_value())
+            if (has_bool_value(sub))
             {
-                sstr << sub.bool_value();
+                sstr << get_bool_value(sub);
             }
-            else if (sub.has_float_value())
+            else if (has_float_value(sub))
             {
-                sstr << sub.float_value();
+                sstr << get_float_value(sub);
             }
-            else if (sub.has_string_value())
+            else if (has_string_value(sub))
             {
-                sstr << sub.string_value();
+                sstr << get_string_value(sub);
             }
             else
             {
@@ -287,8 +287,8 @@ void Yarn::YarnRunnerBase::loadModule(const std::string& mod, const std::string&
     vm.loadProgram(yarncFile);
 
     // find the start node
-    auto it = vm.program.nodes().begin();
-    if ((it = vm.program.nodes().find(startNode)) != vm.program.nodes().end())
+    auto it = vm.program.nodes.begin();
+    if ((it = vm.program.nodes.find(startNode)) != vm.program.nodes.end())
     {
         const Yarn::Node& startnode = it->second;
 
@@ -379,4 +379,3 @@ void Yarn::YarnRunnerBase::restore(const std::string& restoreFile)
 }
 
 #endif
-

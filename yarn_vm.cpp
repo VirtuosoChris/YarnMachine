@@ -5,6 +5,8 @@
 #include <fstream>
 #include <json.hpp>
 
+// -- helper inlines to make the diff / the new syntax from generated simple-protobuf files legible.  i'm never going to remember "holds alternative".
+
 namespace nlohmann
 {
     template<>
@@ -12,19 +14,19 @@ namespace nlohmann
     {
         static void to_json(json& js, const Yarn::Operand& op)
         {
-            if (op.has_bool_value())
+            if (has_bool_value(op))
             {
-                js = { {"value", op.bool_value()}, {"type", "bool"} };
+                js = { {"value", get_bool_value(op)}, {"type", "bool"} };
             }
 
-            else if (op.has_float_value())
+            else if (has_float_value(op))
             {
-                js = { {"value", op.float_value()}, {"type", "float"} };
+                js = { {"value", get_float_value(op)}, {"type", "float"} };
             }
 
-            else if (op.has_float_value())
+            else if (has_string_value(op))
             {
-                js = { {"value", op.string_value()}, {"type", "string"} };
+                js = { {"value", get_string_value(op)}, {"type", "string"} };
             }
 
             else js = { {"value", "UNDEFINED"}, {"type", "UNDEFINED"} };
@@ -36,16 +38,15 @@ namespace nlohmann
 
             if (typestr == "float")
             {
-                float tmp = j["value"].get<float>();
-                opt.set_float_value(tmp);
+                opt.value = j["value"].get<float>();
             }
             else if (typestr == "string")
             {
-                opt.set_string_value(j["value"].get<std::string>());
+                opt.value = (j["value"].get<std::string>());
             }
             else if (typestr == "bool")
             {
-                opt.set_bool_value(j["value"].get<bool>());
+                opt.value = (j["value"].get<bool>());
             }
             else
             {
@@ -81,17 +82,17 @@ namespace Yarn
 /// write all variables, types, and values to an ostream as key:value pairs, one variable per line
 std::ostream& operator<<(std::ostream& str, const Yarn::Operand& op)
 {
-    if (op.has_bool_value())
+    if (has_bool_value(op))
     {
-        str << op.bool_value();
+        str << get_bool_value(op);
     }
-    else if (op.has_float_value())
+    else if (has_float_value(op))
     {
-        str << op.float_value();
+        str << get_float_value(op);
     }
-    else if (op.has_string_value())
+    else if (has_string_value(op))
     {
-        str << op.string_value();
+        str << get_string_value(op);
     }
     else
     {
@@ -102,11 +103,13 @@ std::ostream& operator<<(std::ostream& str, const Yarn::Operand& op)
     return str;
 }
 
+#if 0
 struct StaticContext
 {
     StaticContext() {}
     ~StaticContext() { google::protobuf::ShutdownProtobufLibrary(); }
 };
+#endif
 
 using namespace Yarn;
 
@@ -121,9 +124,9 @@ unsigned int YarnVM::visitedCount(const std::string& node)
         return 0;
     }
 
-    assert(it->second.has_float_value());
+    assert(has_float_value(it->second));
 
-    return it->second.float_value();
+    return get_float_value(it->second);
 }
 
 void YarnVM::selectOption(const Option& option)
@@ -131,20 +134,14 @@ void YarnVM::selectOption(const Option& option)
     runningState = RUNNING;
 
     Yarn::Operand op;
-    op.set_string_value(option.destination);
+    op.value = ((float)option.destination);  // why is this necessary, exactly?  Now that we set the instruction directly below.
     variableStack.push(op);
 
     currentOptionsList.clear();
 
     assert(currentNode);
 
-#if 0
-    std::int32_t translatedLabel = currentNode->labels().at(option.destination);
-
-    currentOptionsList.resize(0);
-
-    setInstruction(translatedLabel);
-#endif
+    setInstruction(option.destination);
 }
 
 void YarnVM::selectOption(int selection)
@@ -157,6 +154,7 @@ void YarnVM::selectOption(int selection)
     selectOption(currentOptionsList[selection]);
 }
 
+#if 0
 std::string YarnVM::get_string_operand(const Yarn::Instruction& instruction, int index)
 {
     if (instruction.operands_size() <= index)
@@ -208,6 +206,8 @@ float YarnVM::get_float_operand(const Yarn::Instruction& instruction, int index)
     return op.float_value();
 }
 
+#endif
+
 const Yarn::Instruction& YarnVM::advance()
 {
     if (runningState == STOPPED)
@@ -217,7 +217,7 @@ const Yarn::Instruction& YarnVM::advance()
 
     if (currentNode)
     {
-        if (currentNode->instructions_size() > (instructionPointer + 1))
+        if (currentNode->instructions.size() > (instructionPointer + 1))
         {
             instructionPointer++;
         }
@@ -240,12 +240,12 @@ void YarnVM::populateFuncs()
     {
         Yarn::Operand rval;
 
-        auto a = yarn.variableStack.top().float_value();
+        float a = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
-        auto b = yarn.variableStack.top().float_value();
+        float b = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        rval.set_float_value(a + b);
+        rval.value = (a + b);
 
         return rval;
     };
@@ -254,12 +254,12 @@ void YarnVM::populateFuncs()
     {
         Yarn::Operand rval;
 
-        auto b = yarn.variableStack.top().float_value();
+        float b = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
-        auto a = yarn.variableStack.top().float_value();
+        float a = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        rval.set_float_value(a - b);
+        rval.value = (a - b);
 
         return rval;
     };
@@ -268,12 +268,12 @@ void YarnVM::populateFuncs()
     {
         Yarn::Operand rval;
 
-        auto a = yarn.variableStack.top().float_value();
+        float a = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
-        auto b = yarn.variableStack.top().float_value();
+        float b = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        rval.set_float_value(a * b);
+        rval.value = (a * b);
 
         return rval;
     };
@@ -282,12 +282,12 @@ void YarnVM::populateFuncs()
     {
         Yarn::Operand rval;
 
-        auto b = yarn.variableStack.top().float_value();
+        float b = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
-        auto a = yarn.variableStack.top().float_value();
+        float a = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        rval.set_float_value(a / b);
+        rval.value = (a / b);
 
         return rval;
     };
@@ -296,12 +296,12 @@ void YarnVM::populateFuncs()
     {
         Yarn::Operand rval;
 
-        auto b = yarn.variableStack.top().float_value();
+        float b = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
-        auto a = yarn.variableStack.top().float_value();
+        float a = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        rval.set_float_value(std::fmod(a, b));
+        rval.value = (std::fmod(a, b));
 
         return rval;
     };
@@ -310,12 +310,12 @@ void YarnVM::populateFuncs()
     {
         Yarn::Operand rval;
 
-        auto b = yarn.variableStack.top().float_value();
+        float b = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
-        auto a = yarn.variableStack.top().float_value();
+        float a = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        rval.set_bool_value(a < b);
+        rval.value = (bool)(a < b);
 
         return rval;
     };
@@ -324,12 +324,12 @@ void YarnVM::populateFuncs()
     {
         Yarn::Operand rval;
 
-        auto a = yarn.variableStack.top().float_value();
+        float a = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
-        auto b = yarn.variableStack.top().float_value();
+        float b = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        rval.set_bool_value(a == b);
+        rval.value = (bool)(a == b);
 
         return rval;
     };
@@ -338,12 +338,12 @@ void YarnVM::populateFuncs()
     {
         Yarn::Operand rval;
 
-        auto b = yarn.variableStack.top().float_value();
+        float b = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
-        auto a = yarn.variableStack.top().float_value();
+        float a = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        rval.set_bool_value(a > b);
+        rval.value = (bool)(a > b);
 
         return rval;
     };
@@ -352,12 +352,12 @@ void YarnVM::populateFuncs()
     {
         Yarn::Operand rval;
 
-        auto b = yarn.variableStack.top().float_value();
+        float b = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
-        auto a = yarn.variableStack.top().float_value();
+        float a = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        rval.set_bool_value(a >= b);
+        rval.value = (bool)(a >= b);
 
         return rval;
     };
@@ -366,12 +366,12 @@ void YarnVM::populateFuncs()
     {
         Yarn::Operand rval;
 
-        auto b = yarn.variableStack.top().float_value();
+        float b = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
-        auto a = yarn.variableStack.top().float_value();
+        float a = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        rval.set_bool_value(a <= b);
+        rval.value = (bool)(a <= b);
 
         return rval;
     };
@@ -380,12 +380,12 @@ void YarnVM::populateFuncs()
     {
         Yarn::Operand rval;
 
-        auto a = yarn.variableStack.top().bool_value();
+        bool a = get_bool_value(yarn.variableStack.top());
         yarn.variableStack.pop();
-        auto b = yarn.variableStack.top().bool_value();
+        bool b = get_bool_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        rval.set_bool_value(a && b);
+        rval.value = (bool)(a && b);
 
         return rval;
     };
@@ -394,12 +394,12 @@ void YarnVM::populateFuncs()
     {
         Yarn::Operand rval;
 
-        auto a = yarn.variableStack.top().bool_value();
+        bool a = get_bool_value(yarn.variableStack.top());
         yarn.variableStack.pop();
-        auto b = yarn.variableStack.top().bool_value();
+        bool b = get_bool_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        rval.set_bool_value(a || b);
+        rval.value = (bool)(a || b);
 
         return rval;
     };
@@ -408,12 +408,12 @@ void YarnVM::populateFuncs()
     {
         Yarn::Operand rval;
 
-        auto b = yarn.variableStack.top().bool_value();
+        bool b = get_bool_value(yarn.variableStack.top());
         yarn.variableStack.pop();
-        auto a = yarn.variableStack.top().bool_value();
+        bool a = get_bool_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        rval.set_bool_value(a && b);
+        rval.value = (bool)(a != b); // cmp : was && -- I'm assuming I did a copy paste fail, and I'm assuming that we want logical xor and not bitwise here
 
         return rval;
     };
@@ -422,10 +422,9 @@ void YarnVM::populateFuncs()
     {
         Yarn::Operand rval;
 
-        auto a = yarn.variableStack.top().bool_value();
-        yarn.variableStack.pop();
+        rval.value = (bool)(!get_bool_value(yarn.variableStack.top()));
 
-        rval.set_bool_value(!a);
+        yarn.variableStack.pop();
 
         return rval;
     };
@@ -433,7 +432,7 @@ void YarnVM::populateFuncs()
     /*
     visited(string node_name)
     visited returns a boolean value of true if the node with the title of node_name has been entered and exited at least once before, otherwise returns false.
-    Will return false if node_name doesn't match a node in project.
+    Will also return false if node_name doesn't match a node in project.
     */
     YARN_FUNC("visited")
     {
@@ -441,12 +440,12 @@ void YarnVM::populateFuncs()
 
         assert(parameters == 1);
 
-        auto node = yarn.variableStack.top().string_value();
+        const std::string& node = get_string_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
         unsigned int visitedCount = yarn.visitedCount(node);
 
-        rval.set_bool_value(visitedCount > 0);
+        rval.value = (bool)(visitedCount > 0);
 
         return rval;
     };
@@ -454,7 +453,7 @@ void YarnVM::populateFuncs()
     /*
     visited_count(string node_name)
     visted_count returns a number value of the number of times the node with the title of node_name has been entered and exited, otherwise returns 0.
-    Will return 0 if node_name doesn't match a node in project.
+    Will also return 0 if node_name doesn't match a node in project.
     */
     YARN_FUNC("visited_count")
     {
@@ -462,19 +461,19 @@ void YarnVM::populateFuncs()
 
         Yarn::Operand rval;
 
-        auto node = yarn.variableStack.top().string_value();
+        const std::string& node = get_string_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
         unsigned int visitedCount = yarn.visitedCount(node);
 
-        rval.set_float_value(visitedCount);
+        rval.value = (float)(visitedCount);
 
         return rval;
     };
 
     /*
     random()
-    random returns a random number between 0 and 1 each time you call it.
+    random returns a uniform random number between 0 and 1 each time you call it.
     */
     YARN_FUNC("random")
     {
@@ -484,14 +483,14 @@ void YarnVM::populateFuncs()
 
         std::uniform_real_distribution<float> distribution(0.0f, 1.0f);
 
-        rval.set_float_value(distribution(yarn.generator));
+        rval.value = (float)(distribution(yarn.generator));
 
         return rval;
     };
 
     /*
     random_range(number a, number b)
-    random_range returns a random integer between a and b, inclusive.
+    random_range returns a uniform random integer between a and b, inclusive.
     */
     YARN_FUNC("random_range")
     {
@@ -499,17 +498,17 @@ void YarnVM::populateFuncs()
 
         Yarn::Operand rval;
 
-        auto b = yarn.variableStack.top().float_value();
+        float b = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        auto a = yarn.variableStack.top().float_value();
+        float a = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
         std::uniform_int_distribution<> distribution(a, b);
 
         assert(a <= b);
 
-        rval.set_float_value(distribution(yarn.generator));
+        rval.value = (float)(distribution(yarn.generator));
 
         return rval;
     };
@@ -525,14 +524,14 @@ void YarnVM::populateFuncs()
 
         Yarn::Operand rval;
 
-        auto sides = yarn.variableStack.top().float_value();
+        float sides = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
         std::uniform_int_distribution<> distribution(1, sides);
 
         assert(sides > 0);
 
-        rval.set_float_value(distribution(yarn.generator));
+        rval.value = (float)(distribution(yarn.generator));
 
         return rval;
     };
@@ -547,10 +546,10 @@ void YarnVM::populateFuncs()
 
         Yarn::Operand rval;
 
-        auto b = yarn.variableStack.top().float_value();
+        float b = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        rval.set_float_value(std::round(b));
+        rval.value = (float)(std::round(b));
 
         return rval;
     };
@@ -565,10 +564,10 @@ void YarnVM::populateFuncs()
 
         Yarn::Operand rval;
 
-        auto places = yarn.variableStack.top().float_value();
+        float places = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        auto n = yarn.variableStack.top().float_value();
+        float n = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
         int scale = 1;
@@ -583,7 +582,7 @@ void YarnVM::populateFuncs()
 
         auto tmp2 = tmp * downscale;
 
-        rval.set_float_value(tmp2);
+        rval.value = (float)(tmp2);
 
         return rval;
     };
@@ -598,10 +597,10 @@ void YarnVM::populateFuncs()
 
         Yarn::Operand rval;
 
-        auto b = yarn.variableStack.top().float_value();
+        float b = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        rval.set_float_value(std::floor(b));
+        rval.value = (float)(std::floor(b));
 
         return rval;
     };
@@ -616,10 +615,10 @@ void YarnVM::populateFuncs()
 
         Yarn::Operand rval;
 
-        auto b = yarn.variableStack.top().float_value();
+        float b = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        rval.set_float_value(std::ceil(b));
+        rval.value = (float)(std::ceil(b));
 
         return rval;
     };
@@ -634,19 +633,19 @@ void YarnVM::populateFuncs()
 
         Yarn::Operand rval;
 
-        auto b = yarn.variableStack.top().float_value();
+        float b = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        auto ceilb = std::ceil(b);
+        float ceilb = std::ceil(b);
 
-        rval.set_float_value(ceilb == b ? ceilb + 1. : ceilb);
+        rval.value = (float)(ceilb == b ? ceilb + 1.f : ceilb);
 
         return rval;
     };
 
     /*
     dec(number n)
-    inc rounds n down to the nearest integer. If n is already an integer, inc returns n-1.
+    dec rounds n down to the nearest integer. If n is already an integer, dec returns n-1.
     */
     YARN_FUNC("dec")
     {
@@ -654,12 +653,12 @@ void YarnVM::populateFuncs()
 
         Yarn::Operand rval;
 
-        auto b = yarn.variableStack.top().float_value();
+        float b = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        auto ceilb = std::floor(b);
+        float ceilb = std::floor(b);
 
-        rval.set_float_value(ceilb == b ? ceilb - 1. : ceilb);
+        rval.value = (float)(ceilb == b ? ceilb - 1.f : ceilb);
 
         return rval;
     };
@@ -674,11 +673,11 @@ void YarnVM::populateFuncs()
 
         Yarn::Operand rval;
 
-        auto b = yarn.variableStack.top().float_value();
+        float b = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
         float tmp = 0.f;
-        rval.set_float_value(std::modf(b, &tmp));
+        rval.value = (float)(std::modf(b, &tmp));
 
         return rval;
     };
@@ -693,10 +692,10 @@ void YarnVM::populateFuncs()
 
         Yarn::Operand rval;
 
-        auto b = yarn.variableStack.top().float_value();
+        float b = get_float_value(yarn.variableStack.top());
         yarn.variableStack.pop();
 
-        rval.set_float_value(std::trunc(b));
+        rval.value = (float)(std::trunc(b));
 
         return rval;
     };
@@ -716,10 +715,10 @@ void YarnVM::setTime(long long timeIn)
 const Yarn::Instruction& YarnVM::currentInstruction()
 {
     assert(currentNode);
-    auto instructionCtNode = currentNode->instructions_size();
+    auto instructionCtNode = currentNode->instructions.size();
     assert(instructionCtNode > (instructionPointer));
 
-    return currentNode->instructions(instructionPointer);
+    return currentNode->instructions[instructionPointer];
 }
 
 void YarnVM::setInstruction(std::int32_t instruction)
@@ -729,7 +728,7 @@ void YarnVM::setInstruction(std::int32_t instruction)
         YARN_EXCEPTION("current node is null in setInstruction()");
     }
 
-    if (instruction >= currentNode->instructions_size())
+    if (instruction >= currentNode->instructions.size())
     {
         YARN_EXCEPTION("Invalid instruction pointer parameter for setInstruction()");
     }
@@ -743,23 +742,21 @@ YarnVM::YarnVM(const YarnVM::Settings& setts)
     settings(setts),
     generator(setts.randomSeed)
 {
-    static StaticContext sc;
+    //static StaticContext sc;
 
     populateFuncs();
-
-    GOOGLE_PROTOBUF_VERIFY_VERSION;
 }
 
 bool YarnVM::loadNode(const std::string& node)
 {
     // node not found check
-    if (program.nodes().find(node) == program.nodes().end())
+    if (program.nodes.find(node) == program.nodes.end())
     {
         YARN_EXCEPTION("loadNode() failure : node not found : " + node);
         return false;
     }
 
-    const Yarn::Node& nodeRef = program.nodes().at(node);
+    const Yarn::Node& nodeRef = program.nodes.at(node);
 
     const Yarn::Node* prevNode = currentNode;
     currentNode = &nodeRef;
@@ -777,15 +774,30 @@ bool YarnVM::loadProgram(const std::string& yarncFileIn)
 {
     yarncFile = yarncFileIn;
 
-    std::ifstream is(yarncFile, std::ios::binary | std::ios::in);
+    std::vector<std::byte> programBytes;
 
-    assert(is.is_open());
+    {// file -> buffer.  ///\todo :: probably fine but we are inducing a full file read and deserialization whenever we fire a script.  ability to (pre)cache?
 
-    bool parsed = program.ParseFromIstream(&is);
+        std::ifstream is(yarncFile, std::ios::binary | std::ios::in | std::ios::ate);
 
-    this->variableStorage = std::unordered_map<std::string, Yarn::Operand>(program.initial_values().begin(), program.initial_values().end());
+        assert(is.is_open());
 
-    return parsed;
+        std::size_t totalBytes = is.tellg();
+
+        is.seekg(is.beg);
+
+        programBytes.resize(totalBytes);
+
+        is.read((char*)programBytes.data(), totalBytes);
+
+        is.close();
+    }
+
+    this->program = std::move(spb::pb::deserialize<Yarn::Program>(programBytes));
+
+    this->variableStorage = std::unordered_map<std::string, Yarn::Operand>(program.initial_values.begin(), program.initial_values.end());
+
+    return true;
 }
 
 #ifdef YARN_SERIALIZATION_JSON
@@ -801,7 +813,7 @@ void YarnVM::fromJS(const nlohmann::json& js)
     time = js["time"].get<long long>();
     waitUntilTime = js["waitUntilTime"].get<long long>();
 
-    this->loadProgram(js["yarncFile"].get<std::string>()); // loading the program sets the initial variables
+    this->loadProgram(js["yarncFile"].get<std::string>());
     this->loadNode(js["currentNode"]);
 
     variableStorage = js["variables"].get< std::unordered_map<std::string, Yarn::Operand>>();
@@ -837,7 +849,6 @@ nlohmann::json YarnVM::toJS() const
     }
 
     { // serialize the stack
-        // std::list <Yarn::Operand> variableStack2;
         rval["stack"] = nlohmann::json(variableStack);
     }
 
@@ -846,10 +857,10 @@ nlohmann::json YarnVM::toJS() const
         rval["options"] = nlohmann::json(currentOptionsList);
     }
 
-    { // serialize the program state 
-        assert(currentNode != nullptr && currentNode->name().length());
+    { // serialize the program state
+        assert(currentNode != nullptr && currentNode->name.has_value() && currentNode->name.value().length());
 
-        if (currentNode != nullptr) { rval["currentNode"] = currentNode->name(); }
+        if (currentNode != nullptr) { rval["currentNode"] = currentNode->name.value(); }
 
         rval["instructionPointer"] = instructionPointer;
 
@@ -876,4 +887,3 @@ void Yarn::YarnVM::Stack::from_json(const nlohmann::json& js)
     this->c = js.get<YarnVM::Stack::container_type>();
 }
 #endif
-

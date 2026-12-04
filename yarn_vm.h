@@ -17,6 +17,10 @@
  * See the public interface / members below, the base dialogue runner class in yarn_dialogue_runner.h, and the included demo console dialogue runner program in demo.cpp for more
  */
 
+/**** todos  ****/
+///\todo Group serializable VM state together into one struct for style/readability
+///\todo We've updated our existing language subset to the most recent yarnc and yarn.proto / language definition -- but we don't support all the new Yarn language features yet
+
 #include <functional>
 #include <iostream>
 #include <random>
@@ -36,6 +40,7 @@ std::ostream& operator<<(std::ostream & str, const Yarn::Operand & op);
 
 namespace Yarn
 {
+    // -- forward declare protobuf generated classes present in the compiled .yarnc
     class Operand;
     class Node;
     class Instruction;
@@ -50,19 +55,19 @@ struct YarnVM
         bool enableExceptions = true;
     };
 
-    /// information on line to run
+    /// A Line of Dialog
     struct Line
     {
         std::string id; ///< unique identifier for the line - actual text and metadata are stored in lines database object & retrieved from there
         std::vector<Yarn::Operand> substitutions;
     };
 
-    /// Information on an option presented to the user
+    /// Dialog option presented to the user
     struct Option
     {
-        Line line;               ///< line to display to the user for this option
-        std::string destination; ///< destination to go to if this option is selected
-        bool  enabled;           ///< whether the option has a condition on it(in which case a value should be popped off the stack and used to signal the game that the option should be not available)
+        Line line;
+        int32_t destination;     ///< jump destination if this option is selected
+        bool  enabled;
     };
 
     /// Variable stack used by the VM
@@ -183,10 +188,70 @@ struct YarnVM
   protected: // internal helper methods
     void populateFuncs();
 
-    std::string get_string_operand(const Yarn::Instruction& instruction, int index);
+    //std::string get_string_operand(const Yarn::Instruction& instruction, int index);
 
-    bool get_bool_operand(const Yarn::Instruction& instruction, int index);
+   // bool get_bool_operand(const Yarn::Instruction& instruction, int index);
 
-    float get_float_operand(const Yarn::Instruction& instruction, int index);
+   // float get_float_operand(const Yarn::Instruction& instruction, int index);
+
+
+    // --- individual instruction type handlers for std::visit magic
+
+    void processInstruction(const std::monostate& instruction);
+    void processInstruction(const Yarn::Instruction::JumpToInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::PeekAndJumpInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::RunLineInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::RunCommandInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::AddOptionInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::ShowOptionsInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::PushStringInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::PushFloatInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::PushBoolInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::JumpIfFalseInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::PopInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::CallFunctionInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::PushVariableInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::StoreVariableInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::StopInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::RunNodeInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::PeekAndRunNodeInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::DetourToNodeInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::PeekAndDetourToNode& instruction);
+    void processInstruction(const Yarn::Instruction::ReturnInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::AddSaliencyCandidateInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::AddSaliencyCandidateFromNodeInstruction& instruction);
+    void processInstruction(const Yarn::Instruction::SelectSaliencyCandidateInstruction& instruction);
 };
+
+inline bool has_bool_value(const Yarn::Operand& op)
+{
+    return std::holds_alternative<bool>(op.value);
+}
+
+inline const bool& get_bool_value(const Yarn::Operand& op)
+{
+    return std::get<bool>(op.value);
+}
+
+inline bool has_float_value(const Yarn::Operand& op)
+{
+    return std::holds_alternative<float>(op.value);
+}
+
+inline const float& get_float_value(const Yarn::Operand& op)
+{
+    return std::get<float>(op.value);
+}
+
+inline bool has_string_value(const Yarn::Operand& op)
+{
+    return std::holds_alternative<std::string>(op.value);
+}
+
+inline const std::string get_string_value(const Yarn::Operand& op)
+{
+    return std::get<std::string>(op.value);
+}
+
 } // namespace Yarn
+
