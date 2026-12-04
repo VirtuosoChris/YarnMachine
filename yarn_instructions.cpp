@@ -240,6 +240,9 @@ void YarnVM::processInstruction(const Yarn::Instruction::StopInstruction& instru
 void YarnVM::processInstruction(const Yarn::Instruction::RunNodeInstruction& instruction)
 {
     assert(instruction.nodeName.has_value());
+
+    returnStack = ReturnStack();    // per Yarn documentation, a hard jump to a new node clears the return stack from prior detours
+
     loadNode(instruction.nodeName.value());
 }
 
