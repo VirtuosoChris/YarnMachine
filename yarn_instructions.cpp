@@ -10,6 +10,8 @@ void YarnVM::processInstruction(const Yarn::Instruction& instruction)
         YARN_EXCEPTION("Current node is nullptr in processInstruction()");
     }
 
+    std::size_t pcBefore = this->instructionPointer;
+
     // std visit magic -- auto visits the correct overload for the specific instruction type efficiently, and fails at compile time if not every case is handled (eg. new instruction added)
     std::visit
     (
@@ -17,7 +19,9 @@ void YarnVM::processInstruction(const Yarn::Instruction& instruction)
         instruction.InstructionType
     );
 
-    if (runningState != STOPPED) { advance(); }
+    bool isJump = pcBefore != this->instructionPointer;
+
+    if (!isJump && (runningState != STOPPED)) { advance(); }
 }
 
 void YarnVM::processInstruction(const std::monostate& instruction)
@@ -239,6 +243,24 @@ void YarnVM::processInstruction(const Yarn::Instruction::RunNodeInstruction& ins
     loadNode(instruction.nodeName.value());
 }
 
+void YarnVM::processInstruction(const Yarn::Instruction::ReturnInstruction& instruction)
+{
+    if (this->returnStack.size())
+    {
+        const ReturnLocation rloc = returnStack.top();
+        returnStack.pop();
+
+        this->loadNode(rloc.first, rloc.second);
+        this->advance(); // -- advance from the jump point
+
+    }
+    else
+    {
+        runningState = STOPPED;
+        if (callbacks) callbacks->onProgramStopped();
+    }
+}
+
 void YarnVM::processInstruction(const Yarn::Instruction::PeekAndRunNodeInstruction& instruction)
 {
     assert(0 && "NYI");
@@ -246,19 +268,21 @@ void YarnVM::processInstruction(const Yarn::Instruction::PeekAndRunNodeInstructi
 
 void YarnVM::processInstruction(const Yarn::Instruction::DetourToNodeInstruction& instruction)
 {
-    assert(0 && "NYI");
+    assert(instruction.nodeName.has_value());
+    assert(currentNode && currentNode->name.has_value());
+
+    const std::string& detourNode = instruction.nodeName.value();
+
+    ReturnLocation rloc = {currentNode->name.value(), instructionPointer};
+
+    returnStack.push(rloc);
+
+    loadNode(instruction.nodeName.value());
 }
 
 void YarnVM::processInstruction(const Yarn::Instruction::PeekAndDetourToNode& instruction)
 {
     assert(0 && "NYI");
-}
-
-void YarnVM::processInstruction(const Yarn::Instruction::ReturnInstruction& instruction)
-{
-    ///\todo actually implement returns as functionally different from a simple stop
-    runningState = STOPPED;
-    if (callbacks) callbacks->onProgramStopped();
 }
 
 void YarnVM::processInstruction(const Yarn::Instruction::AddSaliencyCandidateInstruction& instruction)

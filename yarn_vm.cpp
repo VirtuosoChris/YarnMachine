@@ -65,12 +65,12 @@ namespace Yarn
 
 namespace Yarn
 {
-    inline void to_json(nlohmann::json& j, const Yarn::YarnVM::Stack& p)
+    inline void to_json(nlohmann::json& j, const Yarn::YarnVM::ExecutionStack& p)
     {
         j = p.to_json();
     }
 
-    inline void from_json(const nlohmann::json& j, Yarn::YarnVM::Stack& p)
+    inline void from_json(const nlohmann::json& j, Yarn::YarnVM::ExecutionStack& p)
     {
         p.from_json(j);
     }
@@ -747,7 +747,7 @@ YarnVM::YarnVM(const YarnVM::Settings& setts)
     populateFuncs();
 }
 
-bool YarnVM::loadNode(const std::string& node)
+bool YarnVM::loadNode(const std::string& node, std::size_t instruction)
 {
     // node not found check
     if (program.nodes.find(node) == program.nodes.end())
@@ -760,7 +760,7 @@ bool YarnVM::loadNode(const std::string& node)
 
     const Yarn::Node* prevNode = currentNode;
     currentNode = &nodeRef;
-    instructionPointer = 0;
+    instructionPointer = instruction;
 
     runningState = RUNNING;
 
@@ -817,7 +817,7 @@ void YarnVM::fromJS(const nlohmann::json& js)
     this->loadNode(js["currentNode"]);
 
     variableStorage = js["variables"].get< std::unordered_map<std::string, Yarn::Operand>>();
-    variableStack = js["stack"].get<YarnVM::Stack>();
+    variableStack = js["stack"].get<YarnVM::ExecutionStack>();
     currentOptionsList = js["options"].get<OptionsList>();
 
     instructionPointer = js["instructionPointer"].get<std::size_t>();
@@ -877,13 +877,13 @@ nlohmann::json YarnVM::toJS() const
     return rval;
 }
 
-nlohmann::json Yarn::YarnVM::Stack::to_json() const
+nlohmann::json Yarn::YarnVM::ExecutionStack::to_json() const
 {
     return nlohmann::json(this->c);
 }
 
-void Yarn::YarnVM::Stack::from_json(const nlohmann::json& js)
+void Yarn::YarnVM::ExecutionStack::from_json(const nlohmann::json& js)
 {
-    this->c = js.get<YarnVM::Stack::container_type>();
+    this->c = js.get<YarnVM::ExecutionStack::container_type>();
 }
 #endif

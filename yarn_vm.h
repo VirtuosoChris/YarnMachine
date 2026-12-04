@@ -71,7 +71,7 @@ struct YarnVM
     };
 
     /// Variable stack used by the VM
-    class Stack : public std::stack <Yarn::Operand>
+    class ExecutionStack : public std::stack <Yarn::Operand>
     {
     public:
 
@@ -80,6 +80,19 @@ struct YarnVM
         void from_json(const nlohmann::json& js);
 #endif
     };
+
+    typedef std::pair<std::string, std::size_t> ReturnLocation;
+
+    class ReturnStack : public std::stack <Yarn::YarnVM::ReturnLocation>
+    {
+    public:
+#ifdef YARN_SERIALIZATION_JSON
+       // nlohmann::json to_json() const;
+       // void from_json(const nlohmann::json& js);
+#endif
+    };
+
+
 
     typedef std::function<Yarn::Operand(YarnVM& yarn, int parameterCount)> YarnFunction;
     typedef std::vector<Option> OptionsList;
@@ -112,7 +125,8 @@ struct YarnVM
 
     OptionsList currentOptionsList;
 
-    Stack variableStack;
+    ExecutionStack variableStack;
+    ReturnStack returnStack;            ///\todo serialize me
 
     std::unordered_map<std::string, Yarn::Operand> variableStorage;
 
@@ -148,7 +162,7 @@ struct YarnVM
 
     YarnVM(const Settings& setts = {});
 
-    bool loadNode(const std::string& node);
+    bool loadNode(const std::string& node, std::size_t instruction = 0);
 
     bool loadProgram(const std::string& is);
 
