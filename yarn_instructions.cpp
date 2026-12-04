@@ -246,6 +246,19 @@ void YarnVM::processInstruction(const Yarn::Instruction::RunNodeInstruction& ins
     loadNode(instruction.nodeName.value());
 }
 
+void YarnVM::processInstruction(const Yarn::Instruction::PeekAndRunNodeInstruction& instruction)
+{
+    assert(!variableStack.empty() && has_string_value(variableStack.top()));
+
+    const std::string& runNode = get_string_value(variableStack.top());
+
+    returnStack = ReturnStack();    // per Yarn documentation, a hard jump to a new node clears the return stack from prior detours
+
+    loadNode(runNode);
+
+    variableStack.pop();
+}
+
 void YarnVM::processInstruction(const Yarn::Instruction::ReturnInstruction& instruction)
 {
     if (this->returnStack.size())
@@ -264,11 +277,6 @@ void YarnVM::processInstruction(const Yarn::Instruction::ReturnInstruction& inst
     }
 }
 
-void YarnVM::processInstruction(const Yarn::Instruction::PeekAndRunNodeInstruction& instruction)
-{
-    assert(0 && "NYI");
-}
-
 void YarnVM::processInstruction(const Yarn::Instruction::DetourToNodeInstruction& instruction)
 {
     assert(instruction.nodeName.has_value());
@@ -285,7 +293,17 @@ void YarnVM::processInstruction(const Yarn::Instruction::DetourToNodeInstruction
 
 void YarnVM::processInstruction(const Yarn::Instruction::PeekAndDetourToNode& instruction)
 {
-    assert(0 && "NYI");
+    assert(!variableStack.empty() && has_string_value(variableStack.top()));
+
+    const std::string& detourNode = get_string_value(variableStack.top());
+
+    ReturnLocation rloc = { currentNode->name.value(), instructionPointer };
+
+    returnStack.push(rloc);
+
+    loadNode(detourNode);
+
+    variableStack.pop();
 }
 
 void YarnVM::processInstruction(const Yarn::Instruction::AddSaliencyCandidateInstruction& instruction)
