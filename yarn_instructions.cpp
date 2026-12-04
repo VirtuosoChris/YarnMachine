@@ -309,15 +309,18 @@ void YarnVM::processInstruction(const Yarn::Instruction::PeekAndDetourToNode& in
 void YarnVM::processInstruction(const Yarn::Instruction::AddSaliencyCandidateInstruction& instruction)
 {
     assert(0 && "NYI");
+    ///\todo is the incoming instruction containing the saliency value of the line group?
 }
 
 void YarnVM::processInstruction(const Yarn::Instruction::AddSaliencyCandidateFromNodeInstruction& instruction)
 {
     assert(0 && "NYI");
+    ///\todo does the compiler evaluate the node saliency values and give them to us?
 }
 
 void YarnVM::processInstruction(const Yarn::Instruction::SelectSaliencyCandidateInstruction& instruction)
 {
     assert(0 && "NYI");
+    ///\todo this will determine which version of saliency is relevant and choose a winner with an eval function, then jump to the specified instruction
 }
 

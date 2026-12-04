@@ -514,6 +514,35 @@ void YarnVM::populateFuncs()
     };
 
     /*
+    random_range_float(number a, number b)
+    random_range_float works the same way as random_range in Yarn Spinner 3.3: it rounds a and b to whole numbers, and returns a random whole number between them, inclusive.
+   */
+    YARN_FUNC("random_range_float")
+    {
+        /*
+        ///\todo copy pasted from random_range directly per the documentation -- but.... what????
+        */
+
+        assert(parameters == 2);
+
+        Yarn::Operand rval;
+
+        float b = get_float_value(yarn.variableStack.top());
+        yarn.variableStack.pop();
+
+        float a = get_float_value(yarn.variableStack.top());
+        yarn.variableStack.pop();
+
+        std::uniform_int_distribution<> distribution(a, b);
+
+        assert(a <= b);
+
+        rval.value = (float)(distribution(yarn.generator));
+
+        return rval;
+    };
+
+    /*
     dice(number sides)
     dice returns a random integer between 1 and sides, inclusive.
     For example, dice(6) returns a number between 1 and 6, just like rolling a six-sided die.

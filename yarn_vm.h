@@ -21,6 +21,50 @@
 ///\todo Group serializable VM state together into one struct for style/readability
 ///\todo We've updated our existing language subset to the most recent yarnc and yarn.proto / language definition -- but we don't support all the new Yarn language features yet
 
+// additional test cases:
+// do we handle 'no options enabled' dialog? https://yarnspinner.dev/docs/yarn/02-fundamentals/06-flow-control/
+// we don't handle 'once' syntax because we don't store the yarn.internal.once variables -- user callback or built-in as best solution?  https://yarnspinner.dev/docs/yarn/02-fundamentals/07-once/
+// line groups not working because they use saliency instructions
+// test node groups?  Probably also using saliency https://yarnspinner.dev/docs/yarn/03-advanced/01-node-groups/
+// support custom saliency strategy
+//
+// unimplemented built-in functions
+// https://yarnspinner.dev/docs/yarn/02-fundamentals/11-functions/
+// -format_invariant(number n)
+// - format(string format, value)
+//  format returns format with{ 0 } replaced by value.For example, format("Score: {0}", 12) returns Score : 12.
+//- string(value), number(value) and bool(value)
+// These convert a value to another type.See Logic and Variables.
+//
+// I forget do we allow accessing line tags / lastline tag?
+// Do we support grabbing the node tags or metadata? Node headers its called - I think that's a new feature
+// tracking header?
+/* -- not sure we're doing / supporting this:
+#Controlling attributes for an entire line
+Yarn provides markup to let you change attributes for specific parts of a line. In case most of your attributes apply to entire lines (for example, the color of a line), it may be easier to use tags instead.
+*/
+
+#if 0
+YarnSpinner built in saliency strategies
+First(select the first item that can run)
+Best(select the most salient)
+Best Least Recently Viewed(prioritise salient content that hasn’t been seen recently)
+Random Best Least Recently Viewed(like above, with some randomization)
+Random(completely random selection; in Yarn Spinner for Godot and Try Yarn Spinner only)
+
+Try Yarn Spinner supports these:
+
+<<set_saliency first>>
+<<set_saliency random>>
+<<set_saliency best>>
+<<set_saliency best_least_recent>>
+<<set_saliency random_best_least_recent >>
+
+We could add a built-in as well
+
+#endif
+
+
 #include <functional>
 #include <iostream>
 #include <random>
