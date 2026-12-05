@@ -5,7 +5,7 @@
  *
  * @brief Yarn Spinner C++ Class for running compiled .yarnc files on a virtual machine
  *
- * @author Christopher Pugh
+ * @author Chris Pugh
  * Contact: chris@virtuosoengine.com
  *
  * A yarn virtual machine intended to be used with a Yarn Dialogue runner class.
@@ -23,10 +23,9 @@
 
 // additional test cases:
 // do we handle 'no options enabled' dialog? https://yarnspinner.dev/docs/yarn/02-fundamentals/06-flow-control/
-// we don't handle 'once' syntax because we don't store the yarn.internal.once variables -- user callback or built-in as best solution?  https://yarnspinner.dev/docs/yarn/02-fundamentals/07-once/
-// line groups not working because they use saliency instructions
-// test node groups?  Probably also using saliency https://yarnspinner.dev/docs/yarn/03-advanced/01-node-groups/
+// we don't handle 'once' syntax correctly because we don't store the yarn.internal.once variables -- user callback or built-in as best solution?  https://yarnspinner.dev/docs/yarn/02-fundamentals/07-once/
 // support custom saliency strategy
+// test saliency "once" (line groups)
 //
 // unimplemented built-in functions
 // https://yarnspinner.dev/docs/yarn/02-fundamentals/11-functions/
@@ -69,6 +68,7 @@ We could add a built-in as well
 #include <iostream>
 #include <random>
 #include <stack>
+#include <set>
 
 #include <yarn_spinner.pb.h>
 
@@ -137,9 +137,27 @@ struct YarnVM
     };
 
 
+    struct SaliencyOption
+    {
+        std::uint32_t saliency = 0;
+        std::uint32_t destination = 0;
+
+        bool operator==(const SaliencyOption& opt) const
+        {
+            return saliency == opt.saliency;
+        }
+
+        auto operator<=>(const SaliencyOption& opt) const
+        {
+            return saliency <=> opt.saliency;
+        }
+    };
+
 
     typedef std::function<Yarn::Operand(YarnVM& yarn, int parameterCount)> YarnFunction;
     typedef std::vector<Option> OptionsList;
+
+    typedef std::set<SaliencyOption, std::greater<SaliencyOption> > SaliencySet;
 
     /// Current State of the VM
     enum RunningState { RUNNING, STOPPED, AWAITING_INPUT, ASLEEP};
@@ -168,6 +186,7 @@ struct YarnVM
     /// --- VM state members which are serializable! ---
 
     OptionsList currentOptionsList;
+    SaliencySet saliencyOpts; ///\todo serialize me
 
     ExecutionStack variableStack;
     ReturnStack returnStack;            ///\todo serialize me
@@ -231,6 +250,9 @@ struct YarnVM
     const Yarn::Instruction& advance(); ///< advance the instruction pointer and return the next instruction
 
     unsigned int visitedCount(const std::string& node); ///< how many times has a node been entered/exited during execution
+
+    Yarn::Operand evaluateSmartVariable(const std::string& varName);         ///< Runs a mini execution loop - jumps to node and runs until we hit a return
+    Yarn::Operand evaluateSmartVariable(const std::string_view& varName);    ///< Runs a mini execution loop - jumps to node and runs until we hit a return
 
 #ifdef YARN_SERIALIZATION_JSON
 

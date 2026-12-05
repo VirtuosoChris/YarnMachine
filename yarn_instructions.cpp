@@ -11,6 +11,7 @@ void YarnVM::processInstruction(const Yarn::Instruction& instruction)
     }
 
     std::size_t pcBefore = this->instructionPointer;
+    const Yarn::Node* nodeBefore = this->currentNode;
 
     // std visit magic -- auto visits the correct overload for the specific instruction type efficiently, and fails at compile time if not every case is handled (eg. new instruction added)
     std::visit
@@ -19,7 +20,8 @@ void YarnVM::processInstruction(const Yarn::Instruction& instruction)
         instruction.InstructionType
     );
 
-    bool isJump = pcBefore != this->instructionPointer;
+    // we have moved the execution pointer so we don't want to skip the first instruction below
+    bool isJump = (pcBefore != this->instructionPointer) || (currentNode != nodeBefore);
 
     if (!isJump && (runningState != STOPPED)) { advance(); }
 }
@@ -40,7 +42,7 @@ void YarnVM::processInstruction(const Yarn::Instruction::PeekAndJumpInstruction&
 {
     const Yarn::Operand& stackTop = variableStack.top();
 
-    if ((variableStack.size() == 0) || !has_string_value(stackTop))
+    if ((variableStack.size() == 0) || !has_float_value(stackTop))
     {
         YARN_EXCEPTION("Stack top doesn't have a string value in JUMP instruction");
     }
@@ -308,19 +310,111 @@ void YarnVM::processInstruction(const Yarn::Instruction::PeekAndDetourToNode& in
 
 void YarnVM::processInstruction(const Yarn::Instruction::AddSaliencyCandidateInstruction& instruction)
 {
-    assert(0 && "NYI");
-    ///\todo is the incoming instruction containing the saliency value of the line group?
+    assert(instruction.contentID.has_value());
+    assert(instruction.destination.has_value());
+
+    SaliencyOption opt;
+    opt.saliency = instruction.complexityScore.value_or(0);
+    //opt.lineID = instruction.contentID.value();
+    opt.destination = instruction.destination.value();
+
+    this->saliencyOpts.insert(opt);
+}
+
+inline const std::optional<std::string>& retrieveNodeHeader(const Yarn::Node& node, const std::string& key)
+{
+    for (int i = 0; i < node.headers.size(); i++)
+    {
+        if (node.headers[i].key == key)
+        {
+            return node.headers[i].value;
+        }
+    }
+
+    return std::nullopt;
 }
 
 void YarnVM::processInstruction(const Yarn::Instruction::AddSaliencyCandidateFromNodeInstruction& instruction)
 {
-    assert(0 && "NYI");
-    ///\todo does the compiler evaluate the node saliency values and give them to us?
+    assert(instruction.nodeName.has_value());
+
+    const Node& n = this->program.nodes.at(instruction.nodeName.value());
+
+    const std::optional<std::string>& saliencyVariables  = retrieveNodeHeader(n, "$Yarn.Internal.ContentSaliencyVariables");
+    const std::optional<std::string>& saliencyComplexity = retrieveNodeHeader(n, "$Yarn.Internal.ContentSaliencyComplexity");
+
+    assert(saliencyVariables.has_value());
+    assert(saliencyComplexity.has_value());
+
+    { // evaluate all node saliency conditions via compiler generated smart variable evaluations
+        const std::string_view& variables(saliencyVariables.value());
+
+        for (const auto& subrange : (variables | std::views::split(';')))
+        {
+            std::string_view smartVariableName(subrange.begin(), subrange.end());
+
+            Yarn::Operand op = evaluateSmartVariable(smartVariableName);
+
+            assert(has_bool_value(op));
+
+            if (!get_bool_value(op)) return;    // all saliency predicates must be true for the candidate to be considered
+        }
+    }
+
+    SaliencyOption opt;
+    opt.saliency =  (uint32_t)std::stoi(saliencyComplexity.value_or("0"));
+    opt.destination = instruction.destination.value();
+
+    this->saliencyOpts.insert(opt);
 }
 
 void YarnVM::processInstruction(const Yarn::Instruction::SelectSaliencyCandidateInstruction& instruction)
 {
-    assert(0 && "NYI");
-    ///\todo this will determine which version of saliency is relevant and choose a winner with an eval function, then jump to the specified instruction
+    ///\todo no saliency strategy just taking first sorted.
+
+    const SaliencyOption& opt = *saliencyOpts.begin();
+
+    uint32_t location = opt.destination;
+
+    // line groups use a location within this node; node groups dispatch from the hub node TO an instruction in the same hub node
+    setInstruction(location);
+
+    saliencyOpts.clear();
 }
 
+Yarn::Operand YarnVM::evaluateSmartVariable(const std::string& varName)
+{
+    const std::string_view& sv(varName);
+    return evaluateSmartVariable(sv);
+}
+
+Yarn::Operand YarnVM::evaluateSmartVariable(const std::string_view& varName)
+{
+    uint32_t varsBefore = variableStack.size();
+
+    ReturnLocation rloc = { currentNode->name.value(), instructionPointer };
+
+    ///\todo string copy
+    loadNode(std::string(varName));
+
+    for (; (instructionPointer) < this->currentNode->instructions.size(); instructionPointer++)
+    {
+        const Yarn::Instruction& instruction = currentInstruction();
+        
+        std::visit
+        (
+            [this](const auto& inst) { this->processInstruction(inst); },
+            instruction.InstructionType
+        );
+    }
+
+    loadNode(rloc.first, rloc.second);
+
+    assert(variableStack.size() == (varsBefore + 1));
+
+    Yarn::Operand rval = variableStack.top();
+
+    variableStack.pop();
+
+    return rval;
+}
