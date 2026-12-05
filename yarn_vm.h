@@ -277,13 +277,6 @@ struct YarnVM
   protected: // internal helper methods
     void populateFuncs();
 
-    //std::string get_string_operand(const Yarn::Instruction& instruction, int index);
-
-   // bool get_bool_operand(const Yarn::Instruction& instruction, int index);
-
-   // float get_float_operand(const Yarn::Instruction& instruction, int index);
-
-
     // --- individual instruction type handlers for std::visit magic
 
     void processInstruction(const std::monostate& instruction);

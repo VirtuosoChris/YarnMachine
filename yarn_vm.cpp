@@ -154,60 +154,6 @@ void YarnVM::selectOption(int selection)
     selectOption(currentOptionsList[selection]);
 }
 
-#if 0
-std::string YarnVM::get_string_operand(const Yarn::Instruction& instruction, int index)
-{
-    if (instruction.operands_size() <= index)
-    {
-        YARN_EXCEPTION("get_string_operand() : Operand out of bounds");
-    }
-
-    const Yarn::Operand& op = instruction.operands(index);
-
-    if (!op.has_string_value())
-    {
-        YARN_EXCEPTION("get_string_operand() : operand doesn't have a string value");
-    }
-
-    return op.string_value();
-}
-
-bool YarnVM::get_bool_operand(const Yarn::Instruction& instruction, int index)
-{
-    if (instruction.operands_size() <= index)
-    {
-        YARN_EXCEPTION("get_bool_operand() : Operand out of bounds");
-    }
-
-    const Yarn::Operand& op = instruction.operands(index);
-
-    if (!op.has_bool_value())
-    {
-        YARN_EXCEPTION("get_bool_operand() : operand doesn't have a bool value");
-    }
-
-    return op.bool_value();
-}
-
-float YarnVM::get_float_operand(const Yarn::Instruction& instruction, int index)
-{
-    if (instruction.operands_size() <= index)
-    {
-        YARN_EXCEPTION("get_float_operand() : Operand out of bounds");
-    }
-
-    const Yarn::Operand& op = instruction.operands(index);
-
-    if (!op.has_float_value())
-    {
-        YARN_EXCEPTION("get_float_operand() : operand doesn't have a float value");
-    }
-
-    return op.float_value();
-}
-
-#endif
-
 const Yarn::Instruction& YarnVM::advance()
 {
     if (runningState == STOPPED)
