@@ -17,6 +17,15 @@
  * See the public interface / members below, the base dialogue runner class in yarn_dialogue_runner.h, and the included demo console dialogue runner program in demo.cpp for more
  */
 
+// Now supports the full Yarn language version 3, adding features including:
+// - Saliency and Storylets (Node Groups and Line Groups)
+// - Smart Variables
+// - Detours
+// - Once statements
+//
+// There may be some built-in functions or small features not supported yet as a WIP detailed below but most things should work correctly!
+
+
 /**** todos  ****/
 ///\todo Group serializable VM state together into one struct for style/readability
 ///\todo We've updated our existing language subset to the most recent yarnc and yarn.proto / language definition -- but we don't support all the new Yarn language features yet
