@@ -308,19 +308,6 @@ void YarnVM::processInstruction(const Yarn::Instruction::PeekAndDetourToNode& in
     variableStack.pop();
 }
 
-void YarnVM::processInstruction(const Yarn::Instruction::AddSaliencyCandidateInstruction& instruction)
-{
-    assert(instruction.contentID.has_value());
-    assert(instruction.destination.has_value());
-
-    SaliencyOption opt;
-    opt.saliency = instruction.complexityScore.value_or(0);
-    //opt.lineID = instruction.contentID.value();
-    opt.destination = instruction.destination.value();
-
-    this->saliencyOpts.insert(opt);
-}
-
 inline const std::optional<std::string>& retrieveNodeHeader(const Yarn::Node& node, const std::string& key)
 {
     for (int i = 0; i < node.headers.size(); i++)
@@ -332,6 +319,19 @@ inline const std::optional<std::string>& retrieveNodeHeader(const Yarn::Node& no
     }
 
     return std::nullopt;
+}
+
+void YarnVM::processInstruction(const Yarn::Instruction::AddSaliencyCandidateInstruction& instruction)
+{
+    assert(instruction.contentID.has_value());
+    assert(instruction.destination.has_value());
+
+    SaliencyOption opt;
+    opt.saliency = instruction.complexityScore.value_or(0);
+    opt.destination = instruction.destination.value();
+    opt.contentID = instruction.contentID.value();
+
+    this->saliencyOpts.push_back(opt);
 }
 
 void YarnVM::processInstruction(const Yarn::Instruction::AddSaliencyCandidateFromNodeInstruction& instruction)
@@ -364,17 +364,19 @@ void YarnVM::processInstruction(const Yarn::Instruction::AddSaliencyCandidateFro
     SaliencyOption opt;
     opt.saliency =  (uint32_t)std::stoi(saliencyComplexity.value_or("0"));
     opt.destination = instruction.destination.value();
+    opt.contentID = instruction.nodeName.value();
 
-    this->saliencyOpts.insert(opt);
+    this->saliencyOpts.push_back(opt);
 }
 
 void YarnVM::processInstruction(const Yarn::Instruction::SelectSaliencyCandidateInstruction& instruction)
 {
-    ///\todo no saliency strategy just taking first sorted.
 
-    const SaliencyOption& opt = *saliencyOpts.begin();
+    const SaliencyOption& opt = saliencyStrategy  ? saliencyStrategy(saliencyOpts) : *saliencyOpts.begin();
 
     uint32_t location = opt.destination;
+
+    saliencyOptionSelected[opt.contentID]++;
 
     // line groups use a location within this node; node groups dispatch from the hub node TO an instruction in the same hub node
     setInstruction(location);
@@ -418,3 +420,24 @@ Yarn::Operand YarnVM::evaluateSmartVariable(const std::string_view& varName)
 
     return rval;
 }
+
+#if 0
+
+https://github.com/YarnSpinnerTool/IssuesDiscussion/issues/95
+We've had some conversations internally about how we want this to work.
+BestLeastRecently*
+If you group by view count and then by score, you end up seeing every item, with the highest score items first.
+If you group by score and then by view count, you end up seeing only the items that have the highest score.
+
+https ://github.com/YarnSpinnerTool/YarnSpinner/blob/main/YarnSpinner/Saliency/BestLeastRecentlyViewedSaliencyStrategy.cs
+
+
+--
+sort by score and take first entry
+https ://github.com/YarnSpinnerTool/YarnSpinner/blob/main/YarnSpinner/Saliency/BestSaliencyStrategy.cs
+--
+DEFAULT
+https ://github.com/YarnSpinnerTool/YarnSpinner/blob/main/YarnSpinner/Saliency/RandomBestLeastRecentlyViewedSaliencyStrategy.cs
+--
+#endif
+

@@ -4,7 +4,10 @@ project(YarnMachine)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_subdirectory(depends/simple-protobuf)
+# Allow that we might have already built our dependency elsewhere, eg. a depends monolith lib in a game engine
+if(NOT TARGET spb-protoc)
+    add_subdirectory(depends/simple-protobuf)
+endif()
 
 add_library(YarnMachineLib
     yarn_vm.h
@@ -16,6 +19,7 @@ add_library(YarnMachineLib
     yarn_markup.cpp
     yarn_dialogue_runner.h
     yarn_dialogue_runner.cpp
+    yarn_saliency.cpp
 	yarn_spinner.proto
 )
 
@@ -29,7 +33,7 @@ endif()
 target_include_directories(YarnMachineLib
     PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}
-		${CMAKE_CURRENT_SOURCE_DIR}/depends		
+		${CMAKE_CURRENT_SOURCE_DIR}/depends
 		${CMAKE_CURRENT_BINARY_DIR}	# generated pb header goes here
 )
 

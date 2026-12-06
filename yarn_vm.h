@@ -150,7 +150,9 @@ struct YarnVM
     {
         std::uint32_t saliency = 0;
         std::uint32_t destination = 0;
+        std::string   contentID;
 
+#if 0
         bool operator==(const SaliencyOption& opt) const
         {
             return saliency == opt.saliency;
@@ -160,13 +162,15 @@ struct YarnVM
         {
             return saliency <=> opt.saliency;
         }
+#endif
     };
 
 
+    typedef std::function<const SaliencyOption& (std::vector<SaliencyOption>&)> SaliencyStrategy;
     typedef std::function<Yarn::Operand(YarnVM& yarn, int parameterCount)> YarnFunction;
     typedef std::vector<Option> OptionsList;
 
-    typedef std::set<SaliencyOption, std::greater<SaliencyOption> > SaliencySet;
+    //typedef std::set<SaliencyOption, std::greater<SaliencyOption> > SaliencySet;
 
     /// Current State of the VM
     enum RunningState { RUNNING, STOPPED, AWAITING_INPUT, ASLEEP};
@@ -195,12 +199,13 @@ struct YarnVM
     /// --- VM state members which are serializable! ---
 
     OptionsList currentOptionsList;
-    SaliencySet saliencyOpts; ///\todo serialize me
+
+    std::vector<SaliencyOption> saliencyOpts; ///\todo serialize me
 
     ExecutionStack variableStack;
     ReturnStack returnStack;            ///\todo serialize me
 
-    std::unordered_map<std::string, Yarn::Operand> variableStorage;
+    std::unordered_map<std::string, Yarn::Operand> variableStorage; // outside of node group saliency, the compiler generates the node jumps to evaluate smart variables already.  if this ever changes we'll need to encapsulate variable evaluation instead of accessing the symbol table directly
 
     // https://stackoverflow.com/questions/27727012/c-stdmt19937-and-rng-state-save-load-portability
     // we want to be able to serialize / deserialize the rng state and continue deterministically
@@ -225,6 +230,8 @@ struct YarnVM
     // --- The following members are NOT part of the serializable state! ---
     // c++ callbacks and function tables are to be populated directly by the client / game code
     // the program is derived from the yarnc filename in the deserialization function
+
+    SaliencyStrategy saliencyStrategy;
 
     std::unordered_map<std::string, YarnFunction> functions;
     YarnCallbacks* callbacks = nullptr;
@@ -263,6 +270,12 @@ struct YarnVM
     Yarn::Operand evaluateSmartVariable(const std::string& varName);         ///< Runs a mini execution loop - jumps to node and runs until we hit a return
     Yarn::Operand evaluateSmartVariable(const std::string_view& varName);    ///< Runs a mini execution loop - jumps to node and runs until we hit a return
 
+    void setSaliencyFirst();
+    void setSaliencyRandom();
+    void setSaliencyBest();
+    void setSaliencyBestLeastRecent();
+    void setSaliencyRandomBestLeastRecent();
+
 #ifdef YARN_SERIALIZATION_JSON
 
     /// deserializes the static state of the VM from a json input.
@@ -275,6 +288,9 @@ struct YarnVM
 #endif
 
   protected: // internal helper methods
+
+    std::map<std::string, std::uint32_t> saliencyOptionSelected;
+
     void populateFuncs();
 
     // --- individual instruction type handlers for std::visit magic

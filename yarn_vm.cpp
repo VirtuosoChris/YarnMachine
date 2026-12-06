@@ -720,6 +720,9 @@ YarnVM::YarnVM(const YarnVM::Settings& setts)
     //static StaticContext sc;
 
     populateFuncs();
+
+    // YarnSpinner's preferred default saliency strategy
+    setSaliencyRandomBestLeastRecent();
 }
 
 bool YarnVM::loadNode(const std::string& node, std::size_t instruction)
