@@ -5,11 +5,11 @@
  *
  * @brief Yarn Spinner C++ Base Dialogue Runner Class
  *
- * @author Christopher Pugh
+ * @author Chris Pugh
  * Contact: chris@virtuosoengine.com
  *
  * Usage:
- * Inherit from this class and override pure virtual YarnCallback 
+ * Inherit from this class and override pure virtual YarnCallback
  * virtual void onPresentOptions(const OptionsList&) = 0;
  * as well as
  * virtual void onReceiveText(const std::string_view& s) = 0; method for when the Yarn VM wants to display raw text
@@ -48,7 +48,6 @@ namespace Yarn
         Yarn::YarnVM vm;
         Virtuoso::QuakeStyleConsole commands; ///< Use a c++ quake style console as a command parser / command provider
 
-        // args are string view of line text, and markup attribute data
         typedef std::function<void(const std::string_view&, const Yarn::Markup::Attribute&)> AttribCallback;
 
         std::unordered_map<std::string, AttribCallback> markupCallbacks;
@@ -89,4 +88,3 @@ namespace Yarn
         static const std::string& findValue(const Yarn::Markup::Attribute& attrib);
     };
 }
-

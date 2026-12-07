@@ -53,6 +53,15 @@ void YarnVM::setSaliencyBestLeastRecent()
     };
 }
 
+/*
+"We've had some conversations internally about how we want this to work.
+BestLeastRecently*
+If you group by view count and then by score, you end up seeing every item, with the highest score items first.
+If you group by score and then by view count, you end up seeing only the items that have the highest score."
+
+https://github.com/YarnSpinnerTool/IssuesDiscussion/issues/95
+https://github.com/YarnSpinnerTool/YarnSpinner/blob/main/YarnSpinner/Saliency/RandomBestLeastRecentlyViewedSaliencyStrategy.cs
+*/
 void YarnVM::setSaliencyRandomBestLeastRecent()
 {
     this->saliencyStrategy = [this](std::vector<YarnVM::SaliencyOption>& opts) -> const YarnVM::SaliencyOption&
@@ -80,4 +89,3 @@ void YarnVM::setSaliencyRandomBestLeastRecent()
         return returnCandidates[rnd(this->generator)];
     };
 }
-

@@ -390,6 +390,7 @@ Yarn::Operand YarnVM::evaluateSmartVariable(const std::string& varName)
     return evaluateSmartVariable(sv);
 }
 
+///< Runs a mini execution loop - jumps to node and runs until we hit a return
 Yarn::Operand YarnVM::evaluateSmartVariable(const std::string_view& varName)
 {
     uint32_t varsBefore = variableStack.size();
@@ -402,7 +403,7 @@ Yarn::Operand YarnVM::evaluateSmartVariable(const std::string_view& varName)
     for (; (instructionPointer) < this->currentNode->instructions.size(); instructionPointer++)
     {
         const Yarn::Instruction& instruction = currentInstruction();
-        
+
         std::visit
         (
             [this](const auto& inst) { this->processInstruction(inst); },
@@ -420,24 +421,3 @@ Yarn::Operand YarnVM::evaluateSmartVariable(const std::string_view& varName)
 
     return rval;
 }
-
-#if 0
-
-https://github.com/YarnSpinnerTool/IssuesDiscussion/issues/95
-We've had some conversations internally about how we want this to work.
-BestLeastRecently*
-If you group by view count and then by score, you end up seeing every item, with the highest score items first.
-If you group by score and then by view count, you end up seeing only the items that have the highest score.
-
-https ://github.com/YarnSpinnerTool/YarnSpinner/blob/main/YarnSpinner/Saliency/BestLeastRecentlyViewedSaliencyStrategy.cs
-
-
---
-sort by score and take first entry
-https ://github.com/YarnSpinnerTool/YarnSpinner/blob/main/YarnSpinner/Saliency/BestSaliencyStrategy.cs
---
-DEFAULT
-https ://github.com/YarnSpinnerTool/YarnSpinner/blob/main/YarnSpinner/Saliency/RandomBestLeastRecentlyViewedSaliencyStrategy.cs
---
-#endif
-

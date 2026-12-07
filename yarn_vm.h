@@ -23,18 +23,17 @@
 // - Detours
 // - Once statements
 //
-// There may be some built-in functions or small features not supported yet as a WIP detailed below but most things should work correctly!
-
+// There may be some built-in functions or small features not supported yet as a WIP detailed below or in inline comments but most things should work correctly!
 
 /**** todos  ****/
+///\todo quake style console should be factored out and execute command made part of the generic callbacks as an implementation detail.
 ///\todo Group serializable VM state together into one struct for style/readability
-///\todo We've updated our existing language subset to the most recent yarnc and yarn.proto / language definition -- but we don't support all the new Yarn language features yet
 
 // additional test cases:
 // do we handle 'no options enabled' dialog? https://yarnspinner.dev/docs/yarn/02-fundamentals/06-flow-control/
-// we don't handle 'once' syntax correctly because we don't store the yarn.internal.once variables -- user callback or built-in as best solution?  https://yarnspinner.dev/docs/yarn/02-fundamentals/07-once/
-// support custom saliency strategy
 // test saliency "once" (line groups)
+// update tests target and files
+// add test case in the example for custom variable lifecycle management
 //
 // unimplemented built-in functions
 // https://yarnspinner.dev/docs/yarn/02-fundamentals/11-functions/
@@ -51,27 +50,6 @@
 #Controlling attributes for an entire line
 Yarn provides markup to let you change attributes for specific parts of a line. In case most of your attributes apply to entire lines (for example, the color of a line), it may be easier to use tags instead.
 */
-
-#if 0
-YarnSpinner built in saliency strategies
-First(select the first item that can run)
-Best(select the most salient)
-Best Least Recently Viewed(prioritise salient content that hasn’t been seen recently)
-Random Best Least Recently Viewed(like above, with some randomization)
-Random(completely random selection; in Yarn Spinner for Godot and Try Yarn Spinner only)
-
-Try Yarn Spinner supports these:
-
-<<set_saliency first>>
-<<set_saliency random>>
-<<set_saliency best>>
-<<set_saliency best_least_recent>>
-<<set_saliency random_best_least_recent >>
-
-We could add a built-in as well
-
-#endif
-
 
 #include <functional>
 #include <iostream>
@@ -267,8 +245,8 @@ struct YarnVM
 
     unsigned int visitedCount(const std::string& node); ///< how many times has a node been entered/exited during execution
 
-    Yarn::Operand evaluateSmartVariable(const std::string& varName);         ///< Runs a mini execution loop - jumps to node and runs until we hit a return
-    Yarn::Operand evaluateSmartVariable(const std::string_view& varName);    ///< Runs a mini execution loop - jumps to node and runs until we hit a return
+    Yarn::Operand evaluateSmartVariable(const std::string& varName);
+    Yarn::Operand evaluateSmartVariable(const std::string_view& varName);
 
     void setSaliencyFirst();
     void setSaliencyRandom();
@@ -321,6 +299,8 @@ struct YarnVM
     void processInstruction(const Yarn::Instruction::SelectSaliencyCandidateInstruction& instruction);
 };
 
+// -- helper inlines to make the diff / the new syntax from generated simple-protobuf files slightly more legible.  i'm never going to remember "holds alternative".
+
 inline bool has_bool_value(const Yarn::Operand& op)
 {
     return std::holds_alternative<bool>(op.value);
@@ -352,4 +332,3 @@ inline const std::string get_string_value(const Yarn::Operand& op)
 }
 
 } // namespace Yarn
-

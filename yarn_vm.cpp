@@ -5,8 +5,6 @@
 #include <fstream>
 #include <json.hpp>
 
-// -- helper inlines to make the diff / the new syntax from generated simple-protobuf files legible.  i'm never going to remember "holds alternative".
-
 namespace nlohmann
 {
     template<>
@@ -773,7 +771,28 @@ bool YarnVM::loadProgram(const std::string& yarncFileIn)
 
     this->program = std::move(spb::pb::deserialize<Yarn::Program>(programBytes));
 
+#if 0 // old behavior : clear and reset the ENTIRE variable state to be the program's initial values -- essentially a clean start on a module load
     this->variableStorage = std::unordered_map<std::string, Yarn::Operand>(program.initial_values.begin(), program.initial_values.end());
+#else
+    // new behavior : apply the module's starting variables if they aren't already defined in the variable storage
+    // this preserves all existing variable state between module runs such as yarn internals (once variables) and so on
+    // In my game, we use a module-per-dialog-tree for modularity, and each time you interact with the character is a new instance of the module
+    // If we use the old behavior all 'once' variables, other yarn internals, and variables meant to be global gameplay variables get reset
+    // we could use the yarn callbacks in the app to have mode fine grained control over what variables we filter out or persist between modules
+    // eg we could have it preserve any g_* global variables and yarn internal variables and clear everything else out
+    // for now, 'persist everything but add the new stuff' is the safest default IMO
+
+    const auto& initials = program.initial_values;
+
+    for (const auto& kv : initials)
+    {
+        if (!variableStorage.contains(kv.first))
+        {
+            variableStorage.insert(kv);
+        }
+    }
+
+#endif
 
     return true;
 }
