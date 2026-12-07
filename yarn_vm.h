@@ -31,9 +31,7 @@
 // additional test cases:
 // do we handle 'no options enabled' dialog? https://yarnspinner.dev/docs/yarn/02-fundamentals/06-flow-control/
 // test saliency "once" (line groups)
-// update tests target and files
 // add test case in the example for custom variable lifecycle management
-// add test case to verify new serialization works
 //
 // unimplemented built-in functions
 // https://yarnspinner.dev/docs/yarn/02-fundamentals/11-functions/
