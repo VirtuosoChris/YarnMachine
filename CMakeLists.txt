@@ -50,6 +50,6 @@ if(BUILD_TEST)
     target_link_libraries(YarnTest YarnMachineLib)
 
     if(CMAKE_GENERATOR MATCHES "Visual Studio")
-        set_property(TARGET YarnTest PROPERTY VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}")
+        set_property(TARGET YarnTest PROPERTY VS_DEBUGGER_WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
     endif()
 endif()

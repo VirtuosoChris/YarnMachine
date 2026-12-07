@@ -1,0 +1,13 @@
+id,text,file,node,lineNumber
+line:3144a8ca,"Okay, this is the beginning of the script.",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\saveload.yarn,Start,5
+line:a774afbd,Here's another line that should happen before the save/load.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\saveload.yarn,Start,6
+line:1d25a624,Now we're going to save in a second.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\saveload.yarn,Start,7
+line:8b15a153,But first we'll set a variable.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\saveload.yarn,Start,8
+line:2880c5cd,The value should be {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\saveload.yarn,Start,10
+line:beb0c2ba,We're continuing from the save point.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\saveload.yarn,Start,12
+line:04e1cb23,The variable is still {0}.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\saveload.yarn,Start,13
+line:92d1cc54,What would you like to do?,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\saveload.yarn,Start,14
+line:03cc73c4,Restore,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\saveload.yarn,Start,15
+line:95fc74b3,"OK, restoring",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\saveload.yarn,Start,16
+line:1e46d4bc,End,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\saveload.yarn,Start,18
+line:8876d3cb,"K, done!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\saveload.yarn,Start,19
