@@ -785,7 +785,8 @@ bool YarnVM::loadNode(const std::string& node, std::size_t instruction)
     // node not found check
     if (program.nodes.find(node) == program.nodes.end())
     {
-        YARN_EXCEPTION("loadNode() failure : node not found : " + node);
+        // don't always throw because we can have nodes with no lines that get left out of the compile (emits warning)
+        //YARN_EXCEPTION("loadNode() failure : node not found : " + node);
         return false;
     }
 
@@ -794,6 +795,18 @@ bool YarnVM::loadNode(const std::string& node, std::size_t instruction)
     const Yarn::Node* prevNode = currentNode;
     currentNode = &nodeRef;
     instructionPointer = instruction;
+
+    const std::string& nodeTrackerVariable = "$Yarn.Internal.Visiting." + node;
+
+    // the compiler generates a default for visited counts when they're used but the increment is handled by the VM
+    if (variableStorage.contains(nodeTrackerVariable))
+    {
+        auto& countOp = this->variableStorage[nodeTrackerVariable];
+
+        assert(has_float_value(countOp));
+
+        countOp.value = 1.f + get_float_value(countOp);
+    }
 
     runningState = RUNNING;
 
@@ -866,7 +879,7 @@ void YarnVM::fromJS(const nlohmann::json& js)
     dataBase = js;
 
     this->loadProgram(dataBase.yarncFile);
-    this->loadNode(std::string(dataBase.currentNodeName));
+    this->loadNode(std::string(dataBase.currentNodeName), dataBase.instructionPointer); // - load node resets the IP - just override it with the loaded value here
 
     if (this->runningState == AWAITING_INPUT)
     {

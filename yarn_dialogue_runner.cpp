@@ -368,9 +368,9 @@ void Yarn::YarnRunnerBase::restore(const std::string& restoreFile)
 
     nlohmann::json js = nlohmann::json::parse(inJS);
 
-    loadModuleLineDB(js["moduleName"].get<std::string>());
-
     vm.fromJS(js["YarnVM"]);
+
+    loadModuleLineDB(std::filesystem::path(vm.yarncFile).replace_extension().string());
 
     setts = js["YarnRunnerSettings"].get<Yarn::YarnRunnerBase::Settings>();
 

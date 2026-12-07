@@ -160,20 +160,20 @@ void YarnVM::processInstruction(const Yarn::Instruction::PushStringInstruction& 
 
 void YarnVM::processInstruction(const Yarn::Instruction::PushFloatInstruction& instruction)
 {
-    assert(instruction.value.has_value());
+    //assert(instruction.value.has_value());
 
     Yarn::Operand op;
-    op.value = (float)(instruction.value.value());
+    op.value = (float)(instruction.value.value_or(0.f));
 
     variableStack.push(op);
 }
 
 void YarnVM::processInstruction(const Yarn::Instruction::PushBoolInstruction& instruction)
 {
-    assert(instruction.value.has_value());
+    //assert(instruction.value.has_value());
 
     Yarn::Operand op;
-    op.value = (bool)(instruction.value.value());
+    op.value = (bool)(instruction.value.value_or(false));
 
     variableStack.push(op);
 }
