@@ -27,13 +27,13 @@
 
 /**** todos  ****/
 ///\todo quake style console should be factored out and execute command made part of the generic callbacks as an implementation detail.
-///\todo Group serializable VM state together into one struct for style/readability
 
 // additional test cases:
 // do we handle 'no options enabled' dialog? https://yarnspinner.dev/docs/yarn/02-fundamentals/06-flow-control/
 // test saliency "once" (line groups)
 // update tests target and files
 // add test case in the example for custom variable lifecycle management
+// add test case to verify new serialization works
 //
 // unimplemented built-in functions
 // https://yarnspinner.dev/docs/yarn/02-fundamentals/11-functions/
@@ -56,9 +56,10 @@ Yarn provides markup to let you change attributes for specific parts of a line. 
 #include <random>
 #include <stack>
 #include <set>
-
+#include <unordered_map>
 #include <yarn_spinner.pb.h>
 
+///\todo get this header out of the api header to reduce compile times
 #ifdef YARN_SERIALIZATION_JSON
 #include <json.hpp>
 #endif
@@ -77,83 +78,16 @@ namespace Yarn
     class Instruction;
     class Program;
 
-struct YarnVM
+
+struct YarnVMSerializableBase; // the serializable, pure data execution state of the VM
+
+#include "yarn_vm_serializable_state.h"
+
+struct YarnVM : public YarnVMSerializableBase
 {
-    /// settings passed into constructor of YarnVM
-    struct Settings
-    {
-        std::mt19937::result_type randomSeed = std::mt19937::default_seed;
-        bool enableExceptions = true;
-    };
-
-    /// A Line of Dialog
-    struct Line
-    {
-        std::string id; ///< unique identifier for the line - actual text and metadata are stored in lines database object & retrieved from there
-        std::vector<Yarn::Operand> substitutions;
-    };
-
-    /// Dialog option presented to the user
-    struct Option
-    {
-        Line line;
-        int32_t destination;     ///< jump destination if this option is selected
-        bool  enabled;
-    };
-
-    /// Variable stack used by the VM
-    class ExecutionStack : public std::stack <Yarn::Operand>
-    {
-    public:
-
-#ifdef YARN_SERIALIZATION_JSON
-        nlohmann::json to_json() const;
-        void from_json(const nlohmann::json& js);
-#endif
-    };
-
-    typedef std::pair<std::string, std::size_t> ReturnLocation;
-
-    class ReturnStack : public std::stack <Yarn::YarnVM::ReturnLocation>
-    {
-    public:
-#ifdef YARN_SERIALIZATION_JSON
-       // nlohmann::json to_json() const;
-       // void from_json(const nlohmann::json& js);
-#endif
-    };
-
-
-    struct SaliencyOption
-    {
-        std::uint32_t saliency = 0;
-        std::uint32_t destination = 0;
-        std::string   contentID;
-
-#if 0
-        bool operator==(const SaliencyOption& opt) const
-        {
-            return saliency == opt.saliency;
-        }
-
-        auto operator<=>(const SaliencyOption& opt) const
-        {
-            return saliency <=> opt.saliency;
-        }
-#endif
-    };
-
-
-    typedef std::function<const SaliencyOption& (std::vector<SaliencyOption>&)> SaliencyStrategy;
-    typedef std::function<Yarn::Operand(YarnVM& yarn, int parameterCount)> YarnFunction;
-    typedef std::vector<Option> OptionsList;
-
-    //typedef std::set<SaliencyOption, std::greater<SaliencyOption> > SaliencySet;
-
-    /// Current State of the VM
-    enum RunningState { RUNNING, STOPPED, AWAITING_INPUT, ASLEEP};
-
     #define YARN_FUNC(x) functions[ x ] = [](YarnVM& yarn, int parameters)->Yarn::Operand
+
+    typedef std::function<Yarn::Operand(YarnVM& yarn, int parameterCount)> YarnFunction;
 
     /// User bindable callbacks available to the VM.
     struct YarnCallbacks
@@ -173,47 +107,6 @@ struct YarnVM
     {
         this->callbacks = callbacks;
     }
-
-    /// --- VM state members which are serializable! ---
-
-    OptionsList currentOptionsList;
-
-    std::vector<SaliencyOption> saliencyOpts; ///\todo serialize me
-
-    ExecutionStack variableStack;
-    ReturnStack returnStack;            ///\todo serialize me
-
-    std::unordered_map<std::string, Yarn::Operand> variableStorage; // outside of node group saliency, the compiler generates the node jumps to evaluate smart variables already.  if this ever changes we'll need to encapsulate variable evaluation instead of accessing the symbol table directly
-
-    // https://stackoverflow.com/questions/27727012/c-stdmt19937-and-rng-state-save-load-portability
-    // we want to be able to serialize / deserialize the rng state and continue deterministically
-    // this means we can't use std::default_random_engine for the generator since this is implementation defined.
-    std::mt19937 generator;
-
-    std::size_t instructionPointer = 0;
-
-    RunningState runningState = STOPPED;
-
-    Settings settings;
-
-    long long time = 0;
-    long long waitUntilTime = 0;
-
-    std::string yarncFile;
-
-    // --- the following members are not directly serializable but store some derived properties
-
-    const Yarn::Node* currentNode = nullptr;
-
-    // --- The following members are NOT part of the serializable state! ---
-    // c++ callbacks and function tables are to be populated directly by the client / game code
-    // the program is derived from the yarnc filename in the deserialization function
-
-    SaliencyStrategy saliencyStrategy;
-
-    std::unordered_map<std::string, YarnFunction> functions;
-    YarnCallbacks* callbacks = nullptr;
-    Yarn::Program program;
 
     // --- Public method interface below.  Called by your Dialogue Runner class which owns this VM ---
 
@@ -255,19 +148,23 @@ struct YarnVM
     void setSaliencyRandomBestLeastRecent();
 
 #ifdef YARN_SERIALIZATION_JSON
-
-    /// deserializes the static state of the VM from a json input.
-    /// loads the node, which causes the node change callback to fire
-    /// if we were in an awaiting input state, we fire the callback to present options
     void fromJS(const nlohmann::json& js);
-
     nlohmann::json toJS() const;
-
 #endif
 
-  protected: // internal helper methods
+    // --- The following members are NOT part of the serializable state! ---
+    // c++ callbacks and function tables are to be populated directly by the client / game code
+    // the program is derived from the yarnc filename in the deserialization function
 
-    std::map<std::string, std::uint32_t> saliencyOptionSelected;
+    const Yarn::Node* currentNode = nullptr;
+
+    SaliencyStrategy saliencyStrategy;
+
+    std::unordered_map<std::string, YarnFunction> functions;
+    YarnCallbacks* callbacks = nullptr;
+    Yarn::Program program;
+
+  protected: // internal helper methods
 
     void populateFuncs();
 

@@ -1,12 +1,33 @@
 #include <yarn_spinner.pb.h>
 #include <yarn_vm.h>
 
+#include <unordered_map>
+#include <sstream>
+
 #ifdef YARN_SERIALIZATION_JSON
 #include <fstream>
 #include <json.hpp>
 
 namespace nlohmann
 {
+    template<>
+    struct adl_serializer<std::mt19937>
+    {
+        static void to_json(json& js, const std::mt19937& generator)
+        {
+            std::stringstream sstr;
+            sstr << generator;
+            js["generator"] = sstr.str();
+        }
+
+        static void from_json(const json& js, std::mt19937& generator)
+        {
+            const std::string& generatorStr = js["generator"].get<std::string>();
+            std::istringstream sstr(generatorStr);
+            sstr >> generator;
+        }
+    };
+
     template<>
     struct adl_serializer<Yarn::Operand>
     {
@@ -55,9 +76,30 @@ namespace nlohmann
 
 namespace Yarn
 {
-    NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Yarn::YarnVM::Settings, randomSeed, enableExceptions);
-    NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Yarn::YarnVM::Line, id, substitutions);
-    NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE(Yarn::YarnVM::Option, line, destination, enabled);
+    NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Yarn::YarnVMSerializableBase::Settings, randomSeed, enableExceptions);
+    NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Yarn::YarnVMSerializableBase::Line, id, substitutions);
+    NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Yarn::YarnVMSerializableBase::Option, line, destination, enabled);
+    NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(Yarn::YarnVMSerializableBase::SaliencyOption, saliency, destination, contentID);
+
+    NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE_WITH_DEFAULT(
+        YarnVMSerializableBase,
+        currentOptionsList,
+        saliencyOpts,
+        variableStack,
+        returnStack,
+        variableStorage,
+        generator,
+        instructionPointer,
+        runningState,
+        settings,
+        time,
+        waitUntilTime,
+        yarncFile,
+        saliencyOptionSelected,
+        currentNodeName
+    );
+
+    NLOHMANN_DEFINE_DERIVED_TYPE_NON_INTRUSIVE(Yarn::YarnVM, Yarn::YarnVMSerializableBase);
 }
 
 
@@ -69,6 +111,16 @@ namespace Yarn
     }
 
     inline void from_json(const nlohmann::json& j, Yarn::YarnVM::ExecutionStack& p)
+    {
+        p.from_json(j);
+    }
+
+    inline void to_json(nlohmann::json& j, const Yarn::YarnVM::ReturnStack& p)
+    {
+        j = p.to_json();
+    }
+
+    inline void from_json(const nlohmann::json& j, Yarn::YarnVM::ReturnStack& p)
     {
         p.from_json(j);
     }
@@ -710,10 +762,15 @@ void YarnVM::setInstruction(std::int32_t instruction)
 }
 
 
+YarnVMSerializableBase::YarnVMSerializableBase(const Settings& setts)
+: settings(setts),
+  generator(setts.randomSeed)
+{
+
+}
+
 YarnVM::YarnVM(const YarnVM::Settings& setts)
-    :
-    settings(setts),
-    generator(setts.randomSeed)
+    : YarnVMSerializableBase(setts)
 {
     //static StaticContext sc;
 
@@ -739,6 +796,10 @@ bool YarnVM::loadNode(const std::string& node, std::size_t instruction)
     instructionPointer = instruction;
 
     runningState = RUNNING;
+
+    assert(this->currentNode->name.has_value());
+
+    this->currentNodeName = std::string_view(currentNode->name.value());
 
     if (callbacks) callbacks->onChangeNode(prevNode, currentNode);
 
@@ -801,24 +862,11 @@ bool YarnVM::loadProgram(const std::string& yarncFileIn)
 
 void YarnVM::fromJS(const nlohmann::json& js)
 {
-    settings = js["settings"].get<YarnVM::Settings>();
+    YarnVMSerializableBase& dataBase = *this;
+    dataBase = js;
 
-    const std::string& generatorStr = js["generator"].get<std::string>();
-    std::istringstream sstr(generatorStr);
-    sstr >> generator;
-
-    time = js["time"].get<long long>();
-    waitUntilTime = js["waitUntilTime"].get<long long>();
-
-    this->loadProgram(js["yarncFile"].get<std::string>());
-    this->loadNode(js["currentNode"]);
-
-    variableStorage = js["variables"].get< std::unordered_map<std::string, Yarn::Operand>>();
-    variableStack = js["stack"].get<YarnVM::ExecutionStack>();
-    currentOptionsList = js["options"].get<OptionsList>();
-
-    instructionPointer = js["instructionPointer"].get<std::size_t>();
-    runningState = (RunningState)js["runningState"].get<int>();
+    this->loadProgram(dataBase.yarncFile);
+    this->loadNode(std::string(dataBase.currentNodeName));
 
     if (this->runningState == AWAITING_INPUT)
     {
@@ -828,48 +876,8 @@ void YarnVM::fromJS(const nlohmann::json& js)
 
 nlohmann::json YarnVM::toJS() const
 {
-    nlohmann::json rval;
-
-    { // serialize the settings
-
-        rval["settings"] = nlohmann::json(settings);
-    }
-
-    { // serialize the rng
-        std::stringstream sstr;
-        sstr << generator;
-        rval["generator"] = sstr.str();
-    }
-
-    { // serialize variable storage
-        rval["variables"] = nlohmann::json(variableStorage);
-    }
-
-    { // serialize the stack
-        rval["stack"] = nlohmann::json(variableStack);
-    }
-
-    { // serialize the current options list
-
-        rval["options"] = nlohmann::json(currentOptionsList);
-    }
-
-    { // serialize the program state
-        assert(currentNode != nullptr && currentNode->name.has_value() && currentNode->name.value().length());
-
-        if (currentNode != nullptr) { rval["currentNode"] = currentNode->name.value(); }
-
-        rval["instructionPointer"] = instructionPointer;
-
-        rval["runningState"] = (int)runningState;
-
-        rval["yarncFile"] = this->yarncFile;
-    }
-
-    { // serialize the time
-        rval["time"] = time;
-        rval["waitUntilTime"] = waitUntilTime;
-    }
+    const YarnVMSerializableBase& dataBase = *this;
+    nlohmann::json rval = dataBase;
 
     return rval;
 }
@@ -883,4 +891,15 @@ void Yarn::YarnVM::ExecutionStack::from_json(const nlohmann::json& js)
 {
     this->c = js.get<YarnVM::ExecutionStack::container_type>();
 }
+
+nlohmann::json Yarn::YarnVM::ReturnStack::to_json() const
+{
+    return nlohmann::json(this->c);
+}
+
+void Yarn::YarnVM::ReturnStack::from_json(const nlohmann::json& js)
+{
+    this->c = js.get<YarnVM::ReturnStack::container_type>();
+}
+
 #endif

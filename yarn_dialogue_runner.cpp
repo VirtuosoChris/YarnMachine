@@ -352,9 +352,8 @@ void Yarn::YarnRunnerBase::save(const std::string& saveFile)
 {
     nlohmann::json serialized;
 
-    serialized["vm"] = vm.toJS();
-    serialized["moduleName"] = moduleName;
-    serialized["settings"] = nlohmann::json(setts);
+    serialized["YarnVM"] = vm.toJS();
+    serialized["YarnRunnerSettings"] = this->setts;
 
     std::ofstream outJS(saveFile);
 
@@ -371,9 +370,9 @@ void Yarn::YarnRunnerBase::restore(const std::string& restoreFile)
 
     loadModuleLineDB(js["moduleName"].get<std::string>());
 
-    vm.fromJS(js["vm"]);
+    vm.fromJS(js["YarnVM"]);
 
-    setts = js["settings"].get<Yarn::YarnRunnerBase::Settings>();
+    setts = js["YarnRunnerSettings"].get<Yarn::YarnRunnerBase::Settings>();
 
     inJS.close();
 }

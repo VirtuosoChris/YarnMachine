@@ -12,6 +12,7 @@ endif()
 add_library(YarnMachineLib
     yarn_vm.h
     yarn_vm.cpp
+    yarn_vm_serializable_state.h
     yarn_instructions.cpp
     yarn_line_database.h
     yarn_line_database.cpp
