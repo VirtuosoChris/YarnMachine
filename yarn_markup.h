@@ -5,7 +5,7 @@
  *
  * @brief Yarn Spinner C++ methods and data structures for extracting markup / attributes from a Yarn dialogue line
  *
- * @author Christopher Pugh
+ * @author Chris Pugh
  * Contact: chris@virtuosoengine.com
  *
  * Used by the base dialogue runner in yarn_dialogue_runner.h or your own custom Yarn Dialogue runner
