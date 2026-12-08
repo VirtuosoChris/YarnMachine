@@ -1,0 +1,51 @@
+title: Start
+---
+<<declare $caves = false>>
+<<declare $castle = false>>
+<<declare $gold = 0>>
+
+Narrator: You make your way into a new town... <<once>>
+Narrator: Where are you heading?
+    -> Caves! <<if !$caves>>
+        <<jump Caves>>
+    -> Ruined castle! <<if !$castle>>
+        <<jump Castle>>
+    -> Leave town. <<if $castle and $caves>>
+        <<jump Leave>>
+===
+
+title: Caves
+---
+<<once>>
+    Narrator: You make your way into the forboding caves.
+<<else>>
+    Narrator: You're back at the caves.
+<<endonce>>
+Narrator: Go deeper?
+    -> Yes.
+        Narrator: You push deeper into the black.
+        Narrator: You find a pile of gold!
+        <<set $gold = $gold + 100>>
+        Narrator: You return to town with your riches.
+            <<set $caves = true>>
+            <<jump Start>>
+    -> No.
+        Narrator: The caves are scary. <<once>>
+        Narrator: Back to town!
+            <<jump Start>>
+===
+
+title: Castle
+---
+Narrator: You wander into the ruined castle...
+Narrator: With your gold, you'd best keep your wits about you. <<once if $gold > 0>>
+Narrator: Unfortunately, there's nothing of interest here...
+<<set $castle = true>>
+Narrator: You head back to town!
+<<jump Start>>
+===
+
+title: Leave
+---
+Narrator: You wander off, in search of your next adventure.
+===

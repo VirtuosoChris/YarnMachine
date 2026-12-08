@@ -1,0 +1,18 @@
+title: Guard
+---
+Guard: Have I told you my backstory?
+
+-> Yes.
+	Guard: Oh. Well, then.
+-> No?
+    <<declare $nodename = "Guard_Backstory">>
+	<<detour {$nodename}>>
+
+Guard: Anyway, you can't come in.
+===
+
+title: Guard_Backstory
+---
+Guard: It all started when I was a mere recruit.
+// (five minutes of exposition omitted)
+===

@@ -1,17 +1,17 @@
 id,text,file,node,lineNumber
-line:c416995d,Companion: Hi there! What do you feel like doing today?,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test2.yarn,Start,3
-line:52269e2a,Player: I want to go swimming.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test2.yarn,Start,5
-line:e87797b3,"Companion: Okay, let's go swimming.",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test2.yarn,Start,6
-line:7e4790c4,Player: I'd prefer to go hiking.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test2.yarn,Start,8
-line:ddd2f45a,"Companion: Cool, we'll go hiking then.",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test2.yarn,Start,9
-line:9ceaff56,Companion: Where do you want to swim?,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test2.yarn,Swimming,14
-line:26bbf6cf,Player: The lake!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test2.yarn,Swimming,15
-line:b08bf1b8,Companion: Nice! It's a great day for it.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test2.yarn,Swimming,16
-line:21964e28,Player: The swimming pool!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test2.yarn,Swimming,17
-line:b7a6495f,"Companion: Oh, awesome! I heard they installed a new slide.",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test2.yarn,Swimming,18
-line:2b053b3d,Companion: Have you got your hiking boots ready?,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test2.yarn,Hiking,24
-line:bd353c4a,Player: Yes.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test2.yarn,Hiking,25
-line:076435d3,"Companion: Great, let's go!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test2.yarn,Hiking,26
-line:915432a4,Player: No.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test2.yarn,Hiking,27
-line:32c1563a,Companion: We can swing by your place and pick them up!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test2.yarn,Hiking,28
-line:186814e8,Player: Sounds good!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test2.yarn,Done,34
+line:89ff5968,Companion: Hi there! What do you feel like doing today?,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test2.yarn,Start,3
+line:1fcf5e1f,Player: I want to go swimming.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test2.yarn,Start,5
+line:a59e5786,"Companion: Okay, let's go swimming.",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test2.yarn,Start,6
+line:33ae50f1,Player: I'd prefer to go hiking.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test2.yarn,Start,8
+line:903b346f,"Companion: Cool, we'll go hiking then.",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test2.yarn,Start,9
+line:2f7e653a,Companion: Where do you want to swim?,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test2.yarn,Swimming,14
+line:952f6ca3,Player: The lake!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test2.yarn,Swimming,15
+line:031f6bd4,Companion: Nice! It's a great day for it.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test2.yarn,Swimming,16
+line:9202d444,Player: The swimming pool!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test2.yarn,Swimming,17
+line:0432d333,"Companion: Oh, awesome! I heard they installed a new slide.",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test2.yarn,Swimming,18
+line:7f5b3aa1,Companion: Have you got your hiking boots ready?,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test2.yarn,Hiking,24
+line:e96b3dd6,Player: Yes.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test2.yarn,Hiking,25
+line:533a344f,"Companion: Great, let's go!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test2.yarn,Hiking,26
+line:c50a3338,Player: No.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test2.yarn,Hiking,27
+line:669f57a6,Companion: We can swing by your place and pick them up!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test2.yarn,Hiking,28
+line:5581d4dd,Player: Sounds good!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test2.yarn,Done,34

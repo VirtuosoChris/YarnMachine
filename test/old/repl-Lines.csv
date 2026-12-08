@@ -1,8 +1,8 @@
 id,text,file,node,lineNumber
-line:18017c44,Choose your gender!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\repl.yarn,Start,8
-line:8e317b33,m,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\repl.yarn,Start,9
-line:346072aa,f,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\repl.yarn,Start,11
-line:a25075dd,nb,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\repl.yarn,Start,13
-line:01c51143,"I think [select value={0} m=""he"" f=""she"" nb=""they"" /] will be there!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\repl.yarn,Start,17
-line:97f51634,"PieMaker: I just baked [plural value={0} one=""a pie"" other=""% pies"" /], wowzer!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\repl.yarn,Start,19
-line:2da41fad,"Runner: The race is over! I came in [ordinal value={0} one=""%st"" two=""%nd"" few=""%rd"" other=""%th"" /] place!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\repl.yarn,Start,21
+line:30b63d31,Choose your gender!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\repl.yarn,Start,8
+line:a6863a46,m,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\repl.yarn,Start,9
+line:1cd733df,f,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\repl.yarn,Start,11
+line:8ae734a8,nb,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\repl.yarn,Start,13
+line:29725036,"I think [select value={0} m=""he"" f=""she"" nb=""they"" /] will be there!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\repl.yarn,Start,17
+line:bf425741,"PieMaker: I just baked [plural value={0} one=""a pie"" other=""% pies"" /], wowzer!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\repl.yarn,Start,19
+line:05135ed8,"Runner: The race is over! I came in [ordinal value={0} one=""%st"" two=""%nd"" few=""%rd"" other=""%th"" /] place!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\repl.yarn,Start,21

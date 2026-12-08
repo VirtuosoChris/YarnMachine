@@ -1,0 +1,20 @@
+title: Start
+---
+Guard: Who goes there?
+
+// If the player is a thief, a royal visitor, or a merchant, then
+// go run the appropriate conversation for that. The player might be
+// some combination of the three, so let them choose.
+-> A thief! <<if $player_is_thief>>
+    Thief!
+-> A royal visitor! <<if $player_is_royal_visitor>>
+    A royal visitor!
+-> A merchant! <<if $player_is_merchant>>
+    A merchant!
+
+// But if the player is NONE of those, then none of the options would have
+// been available. We'll fall through to here.
+
+Player: I'm nobody!
+<<jump Guard_Nobody_Conversation>>
+===

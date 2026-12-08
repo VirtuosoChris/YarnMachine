@@ -29,8 +29,6 @@
 ///\todo quake style console should be factored out and execute command made part of the generic callbacks as an implementation detail.
 
 // additional test cases:
-// do we handle 'no options enabled' dialog? https://yarnspinner.dev/docs/yarn/02-fundamentals/06-flow-control/
-// test saliency "once" (line groups)
 // add test case in the example for custom variable lifecycle management
 //
 // unimplemented built-in functions
@@ -165,6 +163,8 @@ struct YarnVM : public YarnVMSerializableBase
   protected: // internal helper methods
 
     void populateFuncs();
+
+    void incrementNodeVisitedCount(const std::string& nodeName);
 
     // --- individual instruction type handlers for std::visit magic
 

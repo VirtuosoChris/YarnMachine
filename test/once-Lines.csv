@@ -1,0 +1,21 @@
+id,text,file,node,lineNumber
+line:33274c27,Narrator: You make your way into a new town...,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Start,7
+line:a5174b50,Narrator: Where are you heading?,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Start,8
+line:1f4642c9,Caves!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Start,9
+line:897645be,Ruined castle!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Start,11
+line:2ae32120,Leave town.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Start,13
+line:c1851667,Narrator: You make your way into the forboding caves.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Caves,20
+line:7bd41ffe,Narrator: You're back at the caves.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Caves,22
+line:ede41889,Narrator: Go deeper?,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Caves,24
+line:7cf9a719,Yes.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Caves,25
+line:eac9a06e,Narrator: You push deeper into the black.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Caves,26
+line:86feb37c,Narrator: You find a pile of gold!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Caves,27
+line:10ceb40b,Narrator: You return to town with your riches.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Caves,29
+line:aa9fbd92,No.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Caves,32
+line:3cafbae5,Narrator: The caves are scary.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Caves,33
+line:9f3ade7b,Narrator: Back to town!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Caves,34
+line:20618ff7,Narrator: You wander into the ruined castle...,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Castle,40
+line:9a30866e,"Narrator: With your gold, you'd best keep your wits about you.",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Castle,41
+line:0c008119,"Narrator: Unfortunately, there's nothing of interest here...",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Castle,42
+line:9d1d3e89,Narrator: You head back to town!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Castle,44
+line:fc1871e0,"Narrator: You wander off, in search of your next adventure.",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\once.yarn,Leave,50

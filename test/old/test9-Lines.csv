@@ -1,21 +1,21 @@
 id,text,file,node,lineNumber
-line:cab20b2c,You rolled a six!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,9
-line:5c820c5b,"Aww, You rolled less than a six!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,11
-line:e6d305c2,Gambler: My lucky number is {0}!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,15
-line:70e302b5,"Gambler2: Well, *My* lucky number is {0}!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,18
-line:d376662b,A random number is : {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,23
-line:4546615c,And the integer part of that is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,26
-line:ff1768c5,And the decimal part of that is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,27
-line:69276fb2,inc(3.0) is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,29
-line:f83ad022,dec(3.0) is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,30
-line:6e0ad755,inc(3.1) is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,33
-line:7cce5d96,dec(3.1) is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,34
-line:eafe5ae1,Another random number is : {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,36
-line:50af5378,Start node visited? : {0} {1},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,38
-line:c69f540f,Two thirds is : {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,40
-line:650a3091,Which rounded to two places is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,41
-line:f33a37e6,round(3.6) is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,43
-line:496b3e7f,round(3.3) is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,44
-line:df5b3908,floor(6.6) is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,46
-line:4e468698,ceil(6.6) is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start,47
-line:44887fcf,Sub node,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test9.yarn,Start2,53
+line:875bcb19,You rolled a six!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,9
+line:116bcc6e,"Aww, You rolled less than a six!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,11
+line:ab3ac5f7,Gambler: My lucky number is {0}!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,15
+line:3d0ac280,"Gambler2: Well, *My* lucky number is {0}!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,18
+line:9e9fa61e,A random number is : {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,23
+line:08afa169,And the integer part of that is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,26
+line:b2fea8f0,And the decimal part of that is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,27
+line:24ceaf87,inc(3.0) is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,29
+line:b5d31017,dec(3.0) is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,30
+line:23e31760,inc(3.1) is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,33
+line:b833059e,dec(3.1) is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,34
+line:2e0302e9,Another random number is : {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,36
+line:94520b70,Start node visited? : {0} {1},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,38
+line:02620c07,Two thirds is : {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,40
+line:a1f76899,Which rounded to two places is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,41
+line:37c76fee,round(3.6) is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,43
+line:8d966677,round(3.3) is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,44
+line:1ba66100,floor(6.6) is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,46
+line:8abbde90,ceil(6.6) is {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start,47
+line:10d67e53,Sub node,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test9.yarn,Start2,53

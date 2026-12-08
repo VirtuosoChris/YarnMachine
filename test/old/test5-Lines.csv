@@ -1,12 +1,12 @@
 id,text,file,node,lineNumber
-line:4bff0129,Gold amount is : {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test5.yarn,Start,9
-line:ddcf065e,I have exactly 5 gold pieces!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test5.yarn,Start,12
-line:679e0fc7,Wow I have a lot of gold!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test5.yarn,Start,16
-line:f1ae08b0,Wow I'm broke!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test5.yarn,Start,20
-line:523b6c2e,Wow I'm ALMOST broke,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test5.yarn,Start,24
-line:c40b6b59,Wow I'm barely rich,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test5.yarn,Start,28
-line:7e5a62c0,After your change you have {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test5.yarn,Start,37
-line:e86a65b7,I have a NORMAL amount of cash,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test5.yarn,Start,40
-line:7977da27,I am not rich.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test5.yarn,Start,44
-line:ef47dd50,I am either rich or poor.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test5.yarn,Start,50
-line:8777e70c,Done!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test5.yarn,Start,59
+line:0616c11c,Gold amount is : {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test5.yarn,Start,9
+line:9026c66b,I have exactly 5 gold pieces!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test5.yarn,Start,12
+line:2a77cff2,Wow I have a lot of gold!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test5.yarn,Start,16
+line:bc47c885,Wow I'm broke!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test5.yarn,Start,20
+line:1fd2ac1b,Wow I'm ALMOST broke,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test5.yarn,Start,24
+line:89e2ab6c,Wow I'm barely rich,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test5.yarn,Start,28
+line:33b3a2f5,After your change you have {0},C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test5.yarn,Start,37
+line:a583a582,I have a NORMAL amount of cash,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test5.yarn,Start,40
+line:349e1a12,I am not rich.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test5.yarn,Start,44
+line:a2ae1d65,I am either rich or poor.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test5.yarn,Start,50
+line:438abf04,Done!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test5.yarn,Start,59

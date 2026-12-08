@@ -1,5 +1,5 @@
 id,text,file,node,lineNumber
-line:a5feaeb7,"I think [select value={0} m=""he"" f=""she"" nb=""they"" /] will be there!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test8.yarn,Start,9
-line:33cea9c0,"PieMaker: Hey, look! [plural value={0} one=""A pie"" other=""Some pies"" /]!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test8.yarn,Start,11
-line:899fa059,"PieMaker: I just baked [plural value={0} one=""a pie"" other=""% pies"" /]!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test8.yarn,Start,13
-line:1fafa72e,"Runner: The race is over! I came in [ordinal value={0} one=""%st"" two=""%nd"" few=""%rd"" other=""%th"" /] place!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\test8.yarn,Start,15
+line:e8176e82,"I think [select value={0} m=""he"" f=""she"" nb=""they"" /] will be there!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test8.yarn,Start,9
+line:7e2769f5,"PieMaker: Hey, look! [plural value={0} one=""A pie"" other=""Some pies"" /]!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test8.yarn,Start,11
+line:c476606c,"PieMaker: I just baked [plural value={0} one=""a pie"" other=""% pies"" /]!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test8.yarn,Start,13
+line:5246671b,"Runner: The race is over! I came in [ordinal value={0} one=""%st"" two=""%nd"" few=""%rd"" other=""%th"" /] place!",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\test8.yarn,Start,15

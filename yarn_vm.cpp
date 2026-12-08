@@ -780,6 +780,44 @@ YarnVM::YarnVM(const YarnVM::Settings& setts)
     setSaliencyRandomBestLeastRecent();
 }
 
+void YarnVM::incrementNodeVisitedCount(const std::string& node)
+{
+    const std::string& nodeTrackerVariable = "$Yarn.Internal.Visiting." + node;
+
+    // the compiler generates a default for visited counts when they're used but the increment is handled by the VM
+    // if (variableStorage.contains(nodeTrackerVariable)) -- ok see tests/node_group.yarn :: this fails to work when visited_count is in the header of a node group node
+    // then we try and look up the variable and return 0, so the content we want never runs.
+    // solution is to just always run the node counts, this hurts nothing
+
+    {
+        auto& countOp = this->variableStorage[nodeTrackerVariable];
+
+        //assert(has_float_value(countOp));
+
+        float counterValue = 1.f;
+
+        if (has_float_value(countOp))
+        {
+            counterValue += get_float_value(countOp);
+        }
+
+        countOp.value = counterValue;
+    }
+}
+
+// official Yarn Spinner increments the node visited counter on node exits --
+// we will increment on a stop instruction unconditionally
+// but when execution should continue and we switch to a new node we will use the instruction that got us there as a proxy
+// we have cases like deserialization and detours and smart variable returns that shouldn't count
+// but when we jump to a new node or return from a detour this should increment the counter
+bool shouldIncrementCounter(const Yarn::Instruction& instruction)
+{
+    return std::holds_alternative<Yarn::Instruction::ReturnInstruction>(instruction.InstructionType) ||
+        std::holds_alternative<Yarn::Instruction::RunNodeInstruction>(instruction.InstructionType) ||
+        std::holds_alternative<Yarn::Instruction::PeekAndRunNodeInstruction>(instruction.InstructionType);
+}
+
+
 bool YarnVM::loadNode(const std::string& node, std::size_t instruction)
 {
     // node not found check
@@ -792,21 +830,16 @@ bool YarnVM::loadNode(const std::string& node, std::size_t instruction)
 
     const Yarn::Node& nodeRef = program.nodes.at(node);
 
+    // increment visited tracking counter when we exit the node (a proper exit, not suspended execution for a detour or smart variable)
+    ///\todo this will increment internal nodes like smart variables and stuff too.  i think that's fine though?
+    if (currentNode && ((this->instructionPointer >= this->currentNode->instructions.size()) || shouldIncrementCounter(this->currentInstruction())))
+    {
+        incrementNodeVisitedCount(currentNode->name.value());
+    }
+
     const Yarn::Node* prevNode = currentNode;
     currentNode = &nodeRef;
     instructionPointer = instruction;
-
-    const std::string& nodeTrackerVariable = "$Yarn.Internal.Visiting." + node;
-
-    // the compiler generates a default for visited counts when they're used but the increment is handled by the VM
-    if (variableStorage.contains(nodeTrackerVariable))
-    {
-        auto& countOp = this->variableStorage[nodeTrackerVariable];
-
-        assert(has_float_value(countOp));
-
-        countOp.value = 1.f + get_float_value(countOp);
-    }
 
     runningState = RUNNING;
 
@@ -814,6 +847,7 @@ bool YarnVM::loadNode(const std::string& node, std::size_t instruction)
 
     this->currentNodeName = std::string_view(currentNode->name.value());
 
+    ///\todo this will pick up detours, node group hubs, and smart variable context switches
     if (callbacks) callbacks->onChangeNode(prevNode, currentNode);
 
     return true;

@@ -1,10 +1,10 @@
 id,text,file,node,lineNumber
-line:f5fe1f43,"Chris: Wanna see what nomarkup looks like? [nomarkup] Here's a big ol'[bunch of] characters, filled [[]] with square [[]brackets![/ nomarkup]",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\last.yarn,Start,5
-line:63ce1834,"Chris: To do it, just use the [nomarkup] [nomarkup] [/ nomarkup] tag",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\last.yarn,Start,6
-line:d99f11ad,"Chris: [sarcasm]Wow, that's so hard![/] Right?",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\last.yarn,Start,7
-line:4faf16da,"Player2: [sharcasm]Wow, I think I'll never get that![/sharcasm]",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\last.yarn,Start,9
-line:ec3a7244,Chris: I'm not quite sure you get the hang of [sarcasm]sarcasm[/sarcasm].  Keep practicing.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\last.yarn,Start,10
-line:7a0a7533,The following line should do the whitespace trimming thing:,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\last.yarn,Start,12
-line:c05b7caa,A [nomarkup/] B,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\last.yarn,Start,13
-line:566b7bdd,And this one should not!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\last.yarn,Start,15
-line:c776c44d,A [nomarkup trimwhitespace=false/] B,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\last.yarn,Start,16
+line:dd495e36,"Chris: Wanna see what nomarkup looks like? [nomarkup] Here's a big ol'[bunch of] characters, filled [[]] with square [[]brackets![/ nomarkup]",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\last.yarn,Start,5
+line:4b795941,"Chris: To do it, just use the [nomarkup] [nomarkup] [/ nomarkup] tag",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\last.yarn,Start,6
+line:f12850d8,"Chris: [sarcasm]Wow, that's so hard![/] Right?",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\last.yarn,Start,7
+line:671857af,"Player2: [sharcasm]Wow, I think I'll never get that![/sharcasm]",C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\last.yarn,Start,9
+line:c48d3331,Chris: I'm not quite sure you get the hang of [sarcasm]sarcasm[/sarcasm].  Keep practicing.,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\last.yarn,Start,10
+line:52bd3446,The following line should do the whitespace trimming thing:,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\last.yarn,Start,12
+line:e8ec3ddf,A [nomarkup/] B,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\last.yarn,Start,13
+line:7edc3aa8,And this one should not!,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\last.yarn,Start,15
+line:efc18538,A [nomarkup trimwhitespace=false/] B,C:\Users\chris\GitHub\Killing-Baby-Hitler\depends\submodules\YarnMachine\test\old\last.yarn,Start,16

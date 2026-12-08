@@ -1,0 +1,31 @@
+title: Start
+---
+
+<<declare $has_sword = false>>
+<<detour Guard>>
+<<set $has_sword to true>>
+<<detour Guard>>
+<<detour Guard>>
+===
+
+title: Guard
+subtitle:GuardOnce
+when: once
+---
+Guard: You there, traveler!
+Player: Who, me?
+Guard: Yes! Stay off the roads after dark!
+===
+title: Guard
+when: always
+subtitle: GuardAlways
+---
+Guard: I hear the king has a new advisor.
+===
+title: Guard
+when: $has_sword
+when: visited_count("Guard") >= 1
+subtitle: GuardHasSword
+---
+Guard: No weapons allowed in the city!
+===

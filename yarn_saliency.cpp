@@ -38,9 +38,9 @@ void YarnVM::setSaliencyBestLeastRecent()
         (opts,
             [this](const YarnVM::SaliencyOption& a, const YarnVM::SaliencyOption& b)
             {
-                if (saliencyOptionSelected[a.contentID] != saliencyOptionSelected[a.contentID])
+                if (saliencyOptionSelected[a.contentID] != saliencyOptionSelected[b.contentID])
                 {
-                    return saliencyOptionSelected[a.contentID] < saliencyOptionSelected[a.contentID];
+                    return saliencyOptionSelected[a.contentID] < saliencyOptionSelected[b.contentID];
                 }
                 else
                 {
@@ -68,9 +68,9 @@ void YarnVM::setSaliencyRandomBestLeastRecent()
     {
         const auto& comparator = [this](const YarnVM::SaliencyOption& a, const YarnVM::SaliencyOption& b)
         {
-            if (saliencyOptionSelected[a.contentID] != saliencyOptionSelected[a.contentID])
+            if (saliencyOptionSelected[a.contentID] != saliencyOptionSelected[b.contentID])
             {
-                return saliencyOptionSelected[a.contentID] < saliencyOptionSelected[a.contentID];
+                return saliencyOptionSelected[a.contentID] < saliencyOptionSelected[b.contentID];
             }
             else
             {
