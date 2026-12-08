@@ -194,6 +194,20 @@ void YarnVM::selectOption(const Option& option)
     setInstruction(option.destination);
 }
 
+void YarnVM::selectNoOption()
+{
+    runningState = Yarn::YarnVM::RUNNING;
+    currentOptionsList.clear();
+
+    // if no option is selected then push a false onto the stack, and we will jump over the options to the next block
+    // https://github.com/YarnSpinnerTool/YarnSpinner/blob/main/YarnSpinner/VirtualMachine.cs
+
+    Yarn::Operand pushFalse;
+    pushFalse.value = false;
+
+    variableStack.push(pushFalse);
+}
+
 void YarnVM::selectOption(int selection)
 {
     if (selection >= currentOptionsList.size())

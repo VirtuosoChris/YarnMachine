@@ -108,23 +108,34 @@ struct YarnRunnerConsole : public Yarn::YarnRunnerBase
     /// yarn vm callback for when the VM wants to present options to the player
     void onPresentOptions(const Yarn::YarnVM::OptionsList& opts) override
     {
+        int enabledOptions = 0;
+
         for (int i = 0; i < opts.size(); i++)
         {
             if (opts[i].enabled)
             {
+                enabledOptions++;
+
                 std::cout << '\t' << (i + 1) << ") ";
                 onRunLine(opts[i].line);
             }
         }
 
-        int lineIndex = 0;
+        if (!enabledOptions)
+        {
+            vm.selectNoOption();
+        }
+        else
+        {
+            int lineIndex = 0;
 
-        /// -- should actually do input string validation.  won't be using a cin input irl, so nbd for now
-        std::cin >> lineIndex;
+            /// -- should actually do input string validation.  won't be using a cin input irl, so nbd for now
+            std::cin >> lineIndex;
 
-        lineIndex -= 1; // zero offset on cin
+            lineIndex -= 1; // zero offset on cin
 
-        vm.selectOption(lineIndex);
+            vm.selectOption(lineIndex);
+        }
     }
 
     /// handle the main loop, processing instructions, updating the time, etc.

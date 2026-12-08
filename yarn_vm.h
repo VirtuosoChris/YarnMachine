@@ -124,6 +124,9 @@ struct YarnVM : public YarnVMSerializableBase
 
     void selectOption(int selection);
 
+    // indicate to the VM when options are presented that we are selecting none of the options presented -- sample use case is when every option's condition is false
+    void selectNoOption();
+
     void processInstruction(const Yarn::Instruction& instruction);
 
     const Yarn::Instruction& currentInstruction();
